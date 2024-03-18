@@ -63,7 +63,7 @@ class MyPromise {
         onFulfilled = typeof onFulfilled === "function" ? onFulfilled : value => value
         onRejected = typeof onRejected === "function" ? onRejected : reason => reason
         // then的链式调用，创建MyPromise并返回
-        const promise2 = new MyPromise((resolve, reject) => {
+        const promise2 = new MyPromise((resolve, reject) => { 
             // console.log("xxx", this.value, this.status)
             if (this.status === FULFILED) {
 
