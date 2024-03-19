@@ -24,3 +24,4 @@ const add2 = (...args) => {
 
 console.log(add2(1)(2)(3)());
 console.log(add2(1, 2, 3)(4)());
+console.log(add2(1, 2, 3)());
