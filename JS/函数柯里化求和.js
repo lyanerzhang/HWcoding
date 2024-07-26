@@ -9,8 +9,8 @@ const add1 = (...args) => {
     return add_
 }
 
-console.log(+add1(1)(2)(3));
-console.log(+add1(1, 2, 3)(4));
+// console.log(+add1(1)(2)(3));
+// console.log(+add1(1, 2, 3)(4));
 
 // 参数为空时，返回调用结果
 const add2 = (...args) => {
@@ -22,6 +22,6 @@ const add2 = (...args) => {
     return add_
 }
 
-console.log(add2(1)(2)(3)());
-console.log(add2(1, 2, 3)(4)());
-console.log(add2(1, 2, 3)());
+// console.log(add2(1)(2)(3)());
+// console.log(add2(1, 2, 3)(4)());
+// console.log(add2(1, 2, 3)());
