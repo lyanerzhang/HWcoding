@@ -33,10 +33,15 @@ function myInstanceof(left, right) {
   }
 }
 
-function genrator(cb) {
-  return (function() {
 
-  })()
+const parent = {
+  name: 'zhangsan',
+  age: 18
 }
-function test() {}
-genrator(test)
+const proxy = new Proxy(parent, {
+  get(target, key, receiver) {
+    console.log(receiver === proxy)
+    return target[key]
+  }
+})
+console.log(proxy.name)
