@@ -1,47 +1,88 @@
-function sum(...args) {
-  let total = 0
-  total = args.reduce((sum, cur) => sum + cur, 0)
-  function innerSum(...innerArgs) {
-    total += innerArgs.reduce((sum, cur) => sum + cur, 0)
-    return innerSum
-  }
-  innerSum.toString = function () {
-    return total
-  }
-  return innerSum
+function Parent(name) {
+  this.name = name
 }
-// console.log(+sum(1))
-// console.log(+sum(1,2))
-// console.log(+sum(1,2)(3))
-// console.log(+sum(1,2)(3)(4)(5,6,7))
+Parent.prototype.getName = function() {
+  console.log("this.name")
+}
+function Child(name) {
+  this.name = name
+  Parent.call(this, name)
+}
+Child.prototype = Object.create(Parent.prototype)
+Child.prototype.constructor = Child
 
 
-function myInstanceof(left, right) {
-  if (typeof left !== 'object' || left === null) {
-    return false
-  }
-  let proto = Object.getPrototypeOf(left)
-  while (true) {
-    if (proto === null) {
-      return false
-    }
-    if (proto === right.prototype) {
-      return true
+Promise.resolve = (param) => {
+  if (param instanceof Promise) return param
+  return new Promise((resove, reject) => {
+    if (param && param.then && typeof param.then === "function") {
+      param.then(resolve, reject)
     } else {
-      proto = Object.getPrototypeOf(proto)
+      resolve(param)
     }
+  })
+}
+
+Promise.reject = (reason) => {
+  return new Promise(resolve, reject) => {
+    reject(reason)
   }
 }
 
-
-const parent = {
-  name: 'zhangsan',
-  age: 18
+Promise.prototype.finally = (callback) => {
+  return this.then((data) => {
+    return Promise.resolve(callback()).then(() => data)
+  }, error => {
+    return Promise.resolve(callback()).then(() => {
+      throw error
+    })
+  })
 }
-const proxy = new Proxy(parent, {
-  get(target, key, receiver) {
-    console.log(receiver === proxy)
-    return target[key]
+
+
+Promise.prototype.all = (promises) => {
+  return new Promise((resolve, reject) => {
+    let result = []
+    let count = 0
+    promises.forEach((i, index) => {
+      Promise.resolve(i).then(res => {
+        result[i] = res
+        count++
+        if (result.length === count) {
+          resolve(result)
+        }
+      }).catch(err => {
+        reject(err)
+      })
+    }) 
+  })
+}
+
+
+Promise.prototype.allSettled = (promises) => {
+  if (Array.isArray(promises)) {
+    throw new TypeError("is not a array")
   }
-})
-console.log(proxy.name)
+  return new Promise((resolve, reject) => {
+    if(!promises.length) {
+      resolve([])
+      return
+    }
+    let result = new Array(promises.length)
+    let count = 0
+    for (let i = 0; i < promises.length; i++) {
+      Promise.resolve(promises[i]).then(value => {
+        result[i] = {status: 'fulfilled', value}
+      }).catch(reason => {
+        result[i] = {status: 'rejected', reason}
+      }).finally(res => {
+        count++
+        if (result.length === count) {
+          resolve(result)
+        }
+      })
+    }
+  })
+}
+// 查找字符串中出现最多的字符和个数
+
