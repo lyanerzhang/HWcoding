@@ -1,5 +1,5 @@
 const source = { a: { b: { c: 1, d: 2 }, e: 3 }, f: { g: 2 } }
-console.log(Object.entries(source))
+// console.log(Object.entries(source))
 
 function objectFlat(obj = {}) {
     const result = {}
@@ -9,10 +9,12 @@ function objectFlat(obj = {}) {
             if (typeof val === 'object') {
                 flat(val, newKey)
             } else {
-                res
+                result[newKey] = val
             }
         })
     }
     flat(obj)
     return result
 }
+
+console.log(objectFlat(source))
