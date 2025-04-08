@@ -1,18 +1,27 @@
-Promise.all = (promises) => {
-    // 结果数组
-    let result_arr = []
-    let count = 0
+Promise.all = function(promises) {
+    // 同步校验可迭代性
+    if (typeof promises?.[Symbol.iterator] !== 'function') {
+        throw new TypeError('Argument is not iterable');
+    }
+
     return new Promise((resolve, reject) => {
-        promises.forEach((item, i) => {
-            Promise.resolve(item).then(res => {
-                // result_arr.push(res)
-                // 保证与传入数组顺序一致
-                result_arr[i] = res
-                count += 1
-                if (count === promises.length) {
-                    resolve(result_arr)
+        let result = []
+        let count = 0
+        if (!promises.length) {
+            resolve([])
+            return
+        }
+        for (let i = 0; i < promises.length; i++) {
+            Promise.resolve(promises[i]).then(res => {
+                result[i] = res
+                count++
+                if (promises.length === count) {
+                    resolve(result)
                 }
-            }).catch(reject)
-        });
-    }) 
+            }).catch(err => {
+                reject(err)
+            })
+        }
+    })
 }
+
