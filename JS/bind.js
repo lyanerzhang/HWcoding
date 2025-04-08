@@ -1,57 +1,14 @@
-Function.prototype.MYbind = function (context) {
-    // self: 调用bind的函数 - person
-    var self = this;
-    // args: 调用bind的函数 - person 传入的参数
-    var args = Array.prototype.slice.call(arguments, 1);
-    var fBound = function () {
-        var restArgs = [...arguments]
-        /*
-            支持最终返回的函数再次传入参数
-
-        */
-        return self.apply(this instanceof fBound ? this : context, args.concat(restArgs));
-    };
-    fBound.prototype = Object.create(self.prototype);
-    // 继承原型
-    // var fn = function () {}
-    // fn.prototype = this.prototype;
-    // fBound.prototype = new fn();
-    // 最终返回一个 函数
-    return fBound
-};
-
-var name = 'Jack';
-var Yve = {
-    name: 'Yvette'
-};
-function person(age, job, gender) {
-    this.work = '福报'; // 实例属性
-    console.log(this.name, age, job, gender);
+Function.prototype.myBind = function(context = window, ...args) {
+    let self = this; //调用myBind的函数
+    // 返回的函数，可以当做普通函数调用，即window调用；也可以当做构造函数调用，即new调用
+    let fBound = function (...innerArgs) {
+        self.apply(
+            this instanceof fBound ? this : context, // 此时的this在fBound被调用时决定。作为普通函数调用时，this指向window；作为构造函数调用时，this指向new出来的实例对象
+            args.concat(innerArgs)
+        )
+    }
+    // 当做构造函数调用时，保证new出来的实例对象可以连接到原函数的原型链
+    fBound.prototype = Object.create(this.prototype)
+    // 最终返回函数
+    return fBound;
 }
-person.prototype.clockIn = function () {
-    console.log(996);
-}
-var bindYve = person.MYbind(Yve, 22, 'engineer');
-var obj = new bindYve('female');
-obj.work; // 福报
-obj.clockIn(); // 996
-
-
-let a = {
-    name: "a"
-}
-let b = {
-    name: "b"
-}
-function fn() {
-    console.log(this.name);
-}
-
-fn.MYbind(b).MYbind(a)();
-
-function TestNew() {
-    console.log("this", this)
-    // return 1
-}
-
-const newTest = new TestNew()

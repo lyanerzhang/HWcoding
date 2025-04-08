@@ -10,3 +10,20 @@ function throttle(wait=50, fn) {
         }
     }
 }
+
+function throttle1 (wait = 60, fn) {
+    let lastTime = 0
+    return function(...args) {
+        let now = +new Date()
+        if (now - lastTime > wait) {
+            lastTime = now
+            fn.apply(this, args)
+        }
+    }
+}
+let last = new Date()
+console.log('+++', last)
+setTimeout(() => {
+    console.log('-----', new Date())
+    console.log(new Date() - last)
+}, 1000)
