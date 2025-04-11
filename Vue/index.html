@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body> 
+</body>
+</html>
+<script>
+    const { createApp, ref, reactive, watch } = Vue
+    console.log(222)
+    let sum = ref(0)
+    let msg = ref('你好啊')
+    let person = reactive({
+        name:'张三',
+        age:18,
+        job:{
+            j1:{
+                salary:20
+            }
+        }
+    })
+    watch(person,(newValue, oldValue)=>{
+        console.log("person变化了", newValue, oldValue)
+    }, {immediate:true,deep:false})
+    setTimeout(()=>{
+        person.name = '李四'
+        person.job.j1.salary = 2000
+    }, 1000)
+</script> 
