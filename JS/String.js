@@ -22,18 +22,18 @@ function findMaxChar(str) {
 // console.log(findMaxChar("a"))
 // 字符串中最长的不重复子串
 function lengthOfLongestSubstring(str) {
-    if (str.length === 0) {
-        return 0
+    if (!str.length) {
+        return
     }
     let left = 0;
     let right = 1;
-    let max = 1;
-    while(left <= str.length) {
-        let lr = str.slice(left, right)
-        let index = lr.indexOf(str[right])
+    let max = 0;
+    while(right <= str.length) {
+        let leftStr = str.slice(left, right)
+        let index = leftStr.indexOf(str[right])
         if (index === -1) {
-            lr = str.slice(left, right + 1)
-            max = Math.max(max, lr.length)
+            leftStr = leftStr.slice(left, right+1)
+            max = Math.max(max, leftStr.length)
         } else {
             left = left + index + 1
         }

@@ -1,27 +1,47 @@
-// 利用toString结束函数调用 返回结果
-const add1 = (...args) => {
-    // 存储上次的和
-    const res = args.reduce((sum, cur) => sum += cur)
-    const add_ = (...b) => add1(res, ...b)
-    add_.toString = function () {
-        return res
+
+// 通用柯里化
+function curry(fn, args) {
+    let length = fn.length;
+    console.log('length', fn.length)
+    let fargs = args || []
+    let newArgs = []
+    return function() {
+        newArgs = fargs.concat(Array.prototype.slice.call(arguments))
+        if (newArgs.length < length) {
+            return curry.call(null, fn, newArgs)
+        } else {
+            return fn.apply(this, newArgs)
+        }
     }
-    return add_
 }
 
-// console.log(+add1(1)(2)(3));
-// console.log(+add1(1, 2, 3)(4));
-
-// 参数为空时，返回调用结果
-const add2 = (...args) => {
-    // 存储上次的和
-    const res = args.reduce((sum, cur) => sum += cur)
-    const add_ = (...b) => {
-        return b.length ? add2(res, ...b) : res
-    }
-    return add_
+// 测试
+function multiFn(a, b) {
+    return a * b;
 }
+  
+var multi = curry(multiFn);
+  
+//   console.log(multi(2)(3)(4));
+//   console.log(multi(2,3,4));
+//   console.log(multi(2)(3,4));
+//   console.log(multi(2,3)(4))
 
-// console.log(add2(1)(2)(3)());
-// console.log(add2(1, 2, 3)(4)());
-// console.log(add2(1, 2, 3)());
+
+function add(...args) {
+    // 内部声明函数，利用闭包的特性保存并收集所有的参数值
+    let fn = function(...newArgs) {
+        return add.apply(null, args.concat(newArgs))
+    }
+    // 利用tostring隐式转换的特性，当最后执行隐式转换，并计算最终的返回值
+    fn.toString = function() {
+        return args.reduce((total, cur) => total + cur)
+    }
+    return fn
+}
+console.log(+add(1,2,3,4)(5)); 			// 15
+add(1)(2).toString();  	// 3
+add(1)(2)(3).toString();// 6
+add(1)(2, 3).toString(); // 6
+add(1, 2)(3).toString(); // 6
+add(1, 2, 3).toString(); // 6
