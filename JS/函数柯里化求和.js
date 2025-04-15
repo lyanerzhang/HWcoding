@@ -31,6 +31,7 @@ var multi = curry(multiFn);
 function add(...args) {
     // 内部声明函数，利用闭包的特性保存并收集所有的参数值
     let fn = function(...newArgs) {
+        // 确保每次调用都返回一个新的函数
         return add.apply(null, args.concat(newArgs))
     }
     // 利用tostring隐式转换的特性，当最后执行隐式转换，并计算最终的返回值
