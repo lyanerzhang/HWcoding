@@ -12,3 +12,51 @@ Function.prototype.myBind = function(context = window, ...args) {
     // 最终返回函数
     return fBound;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Function.prototype.myBind = function(context = window, ...args) {
+    let self = this
+    let fBound = function(...innerArgs) {
+        self.apply(
+            this instanceof fBound ? this : context,
+            args.concat(innerArgs)
+        )
+    }
+    fBound.prototype = Object.create(this.prototype)
+    return fBound
+}

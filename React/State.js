@@ -49,6 +49,13 @@ function renderWithHooks() { // render函数
     mountOrUpdate = false; // 只要render了，后续都应该是 updateProgres s阶段了
     return app;
 }
+const list = [1,2,3,4,5,6,7,8,9,10]
+const filterText = 1
+const filteredList = useMemo(() => {
+    return list.filter(item => item.name.includes(filterText));
+  }, [list, filterText]
+);
+console.log(filteredList)
 function App() { // App组件
     const [count, setCount] = useState(0) // 关注
     const [num, setNum] = useState(() => 10) // 关注
@@ -66,7 +73,8 @@ function App() { // App组件
 
             // setNum((num => num + 10))
 
-        }
+        },
+        filteredList: filteredList
     }
 }
 

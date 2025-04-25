@@ -6,7 +6,7 @@ function debounce(wait = 400, fn) {
             clearTimeout(timer)
         }
         timer = setTimeout(() => {
-            fn(...args)
+            fn.apply(this, args)
         }, wait)
     }
 }

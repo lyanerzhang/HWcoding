@@ -5,7 +5,7 @@ Promise.allSettled = function(promises) {
     return new Promise((resolve, reject) => {
         let result = []
         let count = 0 // 已完成计数器
-        let index = 0// 当前遍历的索引
+        let index = 0 // 当前遍历的索引
         if (!promises.length) {
             resolve([])
             return
