@@ -48,6 +48,20 @@ function arrayToTree(arr, options = {}) {
   ];
   
   const tree = arrayToTree(flatArray);
+function treeToArray(tree) {
+    const array = []
+    const dfs = (tree) => {
+        tree.forEach(item => {
+            if (item.children && item.children.length) {
+                dfs(item.children)
+            }
+            delete item.children
+            array.push(item)
+        })
+    }
+    dfs(tree)
+    return array
+}
 //   console.log(JSON.stringify(tree, null, 2));
 function quickSort(arr) {
 	if (!arr.length) {
