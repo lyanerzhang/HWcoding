@@ -1,26 +1,19 @@
-const isComplexDataType = obj => (typeof obj === 'object' || typeof obj === 'function') && (obj !== null)
-function cloneDeep(obj, hash = new WeakMap()) {
-    if (obj.constructor === Date) {
-        return new Date(obj)
+const _completeDeepClone = (target, map = new Map()) => {
+    // 补全代码
+    if (target === null) return target
+    if (typeof target !== 'object') return target
+    const constructor = target.constructor
+    // 匹配构造函数名称，从字符串开始到结束位置，且不区分大小写
+    if (/^(Function|RegExp|Date|Map|Set)$/i.test(constructor.name)) {
+        return new constructor(target)
     }
-    if (obj.constructor === RegExp) {
-        return new RegExp(obj)
-    }
-    // 循环引用
-    if (hash.get(obj)) {
-        return hash.get(obj)
-    }
-    // 获取描述对象
-    let allDesc = Object.getOwnPropertyDescriptors(obj)
-    let cloneObj = Object.create(Object.getPrototypeOf(obj), allDesc)
-    hash.set(obj, cloneObj)
-    // Reflect.ownKeys 可以获取不可描述的属性和Symbol属性
-    for (let key of Reflect.ownKeys(obj)) {
-        if (isComplexDataType(obj[key]) && typeof obj[key] !== 'function') {
-            cloneObj[key] = cloneDeep(obj[key], hash)
-        } else {
-            cloneObj[key] = obj[key]
+    if(map.get(target)) return map.get(target)
+    map.set(target, true)
+    const cloneTarget = Array.isArray(target) ? [] : {}
+    for (prop in target) {
+        if (target.hasOwnProperty(prop)) {
+            cloneTarget[prop] = _completeDeepClone(target[prop], map)
         }
     }
-    return cloneObj
+    return cloneTarget
 }

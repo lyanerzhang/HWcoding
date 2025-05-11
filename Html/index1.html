@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <ul>
+        <li>.</li>
+        <li>.</li>
+        <li>.</li>
+    </ul>
+</body>
+</html>
+<script>
+    // console.log(a)
+    // console.log(fun1)
+    // fun1()
+    // var a = 1
+    // function fun1 (){
+    //     console.log("fun")
+    // }
+    function removeDup(arr) {
+        let res = arr.reduce((pre, cur) => {
+            console.log(pre)
+            if (!pre.includes(cur)) {
+                pre.push(cur)
+            }
+            return pre
+        }, [])
+        return res
+    }
+    let res = removeDup([1,1,2,3,4,2])
+    console.log("res", res)
+
+</script>
