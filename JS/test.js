@@ -35,10 +35,10 @@ function arrayToTree(arr, options = {}) {
 	}
 	console.log(JSON.stringify(roots))
 	return roots;
-  }
+}
   
   // 示例测试
-  const flatArray = [
+ const flatArray = [
 	{ id: 1, name: 'A', parentId: null },
 	{ id: 2, name: 'B', parentId: 1 },
 	{ id: 3, name: 'C', parentId: 1 },
@@ -47,7 +47,7 @@ function arrayToTree(arr, options = {}) {
 	{ id: 6, name: 'F', parentId: 3 }
   ];
   
-  const tree = arrayToTree(flatArray);
+const tree = arrayToTree(flatArray);
 function treeToArray(tree) {
     const array = []
     const dfs = (tree) => {
