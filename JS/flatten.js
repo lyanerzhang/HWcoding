@@ -22,7 +22,7 @@ const obj = {
 function isObject(val) {
     return typeof val === 'object' && typeof val !== null
 }
-function hanldeFlatten(obj) {
+function hanldeObjectFlatten(obj) {
     if (!isObject(obj)) {
         return
     }
@@ -34,8 +34,8 @@ function hanldeFlatten(obj) {
                     dfs(item, `${prefix}[${index}]`)
                 })
             } else {
-                for (let key in cur) {
-                    dfs(cur[key], `${prefix}${prefix ? '.':''}${key}`)
+                for (key in cur) {
+                    dfs(cur[key], `${prefix ? prefix + '.' + key : key}`)
                 }
             }
         } else {
@@ -45,4 +45,13 @@ function hanldeFlatten(obj) {
     dfs(obj, "")
     return res
 }
-console.log(hanldeFlatten(obj))
+console.log(hanldeObjectFlatten(obj))
+
+// 数组扁平化处理
+let arr = [1,2,3,[4,5,[6,7]]]
+function handleArrFlatten1(arr) {
+    return arr.reduce((pre, cur)=> {
+        return pre.concat(Array.isArray(cur) ? handleArrFlatten1(cur) : cur)
+    }, [])
+}
+console.log(handleArrFlatten1(arr))
