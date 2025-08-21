@@ -17,17 +17,13 @@ function bubbleSort(list) {
 // console.log(bubbleSort([1,3,2,4,5,6,7,8,9]))
 
 function quickSort(list) {
-    if (!list.length) {
-        return []
-    }
+    if (!list.length) {return []}
     let pivotIndex = Math.floor(list.length / 2)
     let pivot = list[pivotIndex]
     let left = []
     let right = []
     for (let i = 0; i < list.length; i++) {
-        if (i === pivotIndex) {
-            continue
-        }
+        if (i === pivotIndex) {continue}
         if (list[i] < pivot) {
             left.push(list[i])
         } else {

@@ -1,33 +1,78 @@
-/**
- * 
- * async await 等同于 generator(生成器)+ .next() (自动执行器)的语法糖
- * async 结果返回一个promise
- */
-function getNum(num) {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      resolve(num+1)
-    }, 1000)
-  })
+// 1. 实现自动执行器
+function asyncToGenerator(generatorFunc) {
+  return function(...args) {
+    // 创建 Generator 实例
+    const generator = generatorFunc.apply(this, args);
+
+    // 返回一个 Promise
+    return new Promise((resolve, reject) => {
+      // 定义递归函数处理迭代
+      function step(key, arg) {
+        let result;
+        try {
+          result = generator[key](arg);
+        } catch (error) {
+          return reject(error);
+        }
+
+        const { value, done } = result;
+
+        // 如果迭代完成，resolve 最终结果
+        if (done) {
+          return resolve(value);
+        }
+
+        // 否则，处理 value（期望是 Promise）
+        // 将非 Promise 值包装成 Promise
+        const promise = Promise.resolve(value);
+
+        // 等待 Promise 完成后继续迭代
+        promise.then(
+          (val) => step('next', val),
+          (err) => step('throw', err)
+        );
+      }
+
+      // 开始迭代
+      step('next');
+    });
+  };
 }
-function asyncFun(genFunc) {
-  // genFunc generator函数
-  let gen = genFunc(); // 创建生成器
-  function next(data) {
-    let result = gen.next(data)
-    if (result.done) {
-      return result.value
-    } else {
-      result.value.then(data => {
-        next(data)
-      })
-    }
-  }
-  next()
+
+// 2. 使用示例
+// 模拟异步请求
+function fetchData(delay, data) {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(data), delay);
+  });
 }
-function* func() {
-  let f1 = yield getNum(1)
-  let f2 = yield getNum(f1)
-  console.log(f2)
+
+// 原始 Generator 函数
+function* myGenerator() {
+  const user = yield fetchData(1000, { id: 1, name: 'Alice' });
+  console.log('用户数据:', user);
+
+  const posts = yield fetchData(1500, [{ id: 1, title: 'Post 1' }, { id: 2, title: 'Post 2' }]);
+  console.log('文章数据:', posts);
+
+  return { user, posts };
 }
-asyncFun(func)
+
+// 转换为类似 async 的函数
+const myAsyncFunction = asyncToGenerator(myGenerator);
+
+// 调用并处理结果
+myAsyncFunction()
+  .then(result => console.log('最终结果:', result))
+  .catch(error => console.error('错误:', error));
+
+// 3. 对比原生 async/await
+async function nativeAsyncFunction() {
+  const user = await fetchData(1000, { id: 1, name: 'Alice' });
+  console.log('用户数据:', user);
+
+  const posts = await fetchData(1500, [{ id: 1, title: 'Post 1' }, { id: 2, title: 'Post 2' }]);
+  console.log('文章数据:', posts);
+
+  return { user, posts };
+}

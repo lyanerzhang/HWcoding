@@ -33,6 +33,7 @@ function add(...args) {
     let fn = function(...newArgs) {
         // 确保每次调用都返回一个新的函数
         return add.apply(null, args.concat(newArgs))
+        // return add(...args.concat(newArgs))
     }
     // 利用tostring隐式转换的特性，当最后执行隐式转换，并计算最终的返回值
     fn.toString = function() {
@@ -41,8 +42,8 @@ function add(...args) {
     return fn
 }
 console.log(+add(1,2,3,4)(5)); 			// 15
-add(1)(2).toString();  	// 3
-add(1)(2)(3).toString();// 6
-add(1)(2, 3).toString(); // 6
-add(1, 2)(3).toString(); // 6
-add(1, 2, 3).toString(); // 6
+console.log(add(1)(2).toString());  	// 3
+console.log(add(1)(2)(3).toString());// 6
+console.log(add(1)(2, 3).toString()); // 6
+console.log(add(1, 2)(3).toString()); // 6
+console.log(add(1, 2, 3).toString()); // 6
