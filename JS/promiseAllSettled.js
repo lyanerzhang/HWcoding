@@ -1,3 +1,6 @@
+/*
+    无论promise成功还是失败，都会等待所有promise完成
+*/
 Promise.allSettled = function(promises) {
     if (typeof promises?.[Symbol.iterator] !== 'function') {
         throw new TypeError('Argument is not iterable');

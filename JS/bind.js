@@ -45,10 +45,6 @@ Function.prototype.myBind = function(context = window, ...args) {
 
 
 
-
-
-
-
 Function.prototype.myBind = function(context = window, ...args) {
     let self = this
     let fBound = function(...innerArgs) {

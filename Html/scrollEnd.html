@@ -1,0 +1,18 @@
+<div id="chat-container">
+  <div class="message">你好！</div>
+  <div class="message">今天天气不错</div>
+  <div class="message">最近怎么样？</div>
+  <div id="last-message" class="message">这是最后一条消息</div>
+</div>
+
+<button onclick="scrollToLastMessage()">跳转到最新消息</button>
+
+<script>
+function scrollToLastMessage() {
+  const lastMessage = document.getElementById('last-message');
+  lastMessage.scrollIntoView({
+    behavior: 'smooth',
+    block: 'end' // 元素底部与视口底部对齐
+  });
+}
+</script>
