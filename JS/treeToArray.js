@@ -69,6 +69,30 @@ const tree = [
         "children":[]
     }
 ]
+
+function treeToArr1(trees) {
+    let arr = []
+    function dfs(nodes) {
+        for (let node of nodes) {
+            if (node.children && node.children.length) {
+                dfs(node.children)
+            }
+            arr.push({
+                id: node.id,
+                name: node.name,
+                parentId: node.parentId
+            })
+        }
+    }
+    dfs(trees)
+    console.log(arr)
+    return arr
+}
+treeToArr1(tree)
+
+
+
+
 function treeToArray(tree) {
     const array = []
     const dfs = (tree) => {
@@ -83,4 +107,4 @@ function treeToArray(tree) {
     dfs(tree)
     return array
 }
-console.log(JSON.stringify(treeToArray(tree)))
+// console.log(JSON.stringify(treeToArray(tree)))
