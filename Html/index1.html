@@ -12,27 +12,37 @@
         <li>.</li>
         <li>.</li>
     </ul>
+    <div id="box">
+        <div id="content"></div>
+    </div>
 </body>
 </html>
-<script>
-    // console.log(a)
-    // console.log(fun1)
-    // fun1()
-    // var a = 1
-    // function fun1 (){
-    //     console.log("fun")
-    // }
-    function removeDup(arr) {
-        let res = arr.reduce((pre, cur) => {
-            console.log(pre)
-            if (!pre.includes(cur)) {
-                pre.push(cur)
-            }
-            return pre
-        }, [])
-        return res
+<style>
+    #box {
+        width: 200px;
+        height: 200px;
+        padding: 20px;
+        border: 2px solid black;
+        overflow: scroll;
+        background-color: pink;
     }
-    let res = removeDup([1,1,2,3,4,2])
-    console.log("res", res)
+    #content {
+        width: 400px;
+        height: 400px;
+        background-color: red;
+    }
+</style>
+<script>
+    var box = document.getElementById('box')
+    <!-- 元素的实际高度、宽度，包括内边距和边框和滚动条 -->
+    console.log("offsetWidth", box.offsetHeight) // 244
+    console.log("offsetHeight", box.offsetHeight) // 244
 
+    <!-- 返回元素的可视区域高度、宽度,但不包括外边距和滚动条 -->
+    console.log("clientWidth", box.clientWidth) // 240 不包括边框滚动条
+    console.log("clientHeight", box.clientHeight)
+
+    <!-- 返回元素内容的实际高度、宽度，包括溢出内容的尺寸 -->
+    console.log("scrollWidth", box.scrollWidth) // 440
+    console.log("scrollHeight", box.scrollHeight)
 </script>

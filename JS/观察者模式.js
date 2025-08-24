@@ -25,6 +25,18 @@ const observer1 = new Observer()
 const observer2 = new Observer()
 
 
-subject.addObserver(observer1)
-subject.addObserver(observer2)
-subject.notify()
+// subject.addObserver(observer1)
+// subject.addObserver(observer2)
+// subject.notify()
+
+const sumArray = (...args) => {
+    console.log("arg", args)
+}
+sumArray(1,2,3)
+
+foo(); // "Hello"
+function foo() {
+  console.log("Hello");
+  let a = "xx"
+  console.log(a)
+}
