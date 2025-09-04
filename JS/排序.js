@@ -1,56 +1,105 @@
-function bubbleSort(list) {
-    if (!list.length) {
-        return []
+/* 
+冒泡排序：重复将相邻的两元素依次比较，将较大的元素冒泡到数组尾端
+ */
+let arr = [3,4,1,7,5,6]
+let n = arr.length
+function bubbleSort(arr) {
+  let n = arr.length
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n-i-1; j++) {
+      if (arr[j] > arr[j+1]) {
+        [arr[j], arr[j+1]] = [arr[j+1], arr[j]]
+      }
     }
-    let n = list.length
-    for (let i = 0; i < n; i++) {
-        for (let j = 0; j < n - i - 1; j++) {
-            if (list[j] > list[j+1]) {
-                let temp = list[j]
-                list[j] = list[j+1]
-                list[j+1] = temp
-            }
-        }
-    }
-    return list
+  }
+  return arr
 }
-// console.log(bubbleSort([1,3,2,4,5,6,7,8,9]))
+// console.log(JSON.stringify(bubbleSort(arr)))
 
-function quickSort(list) {
-    if (!list.length) {return []}
-    let pivotIndex = Math.floor(list.length / 2)
-    let pivot = list[pivotIndex]
-    let left = []
-    let right = []
-    for (let i = 0; i < list.length; i++) {
-        if (i === pivotIndex) {continue}
-        if (list[i] < pivot) {
-            left.push(list[i])
-        } else {
-            right.push(list[i])
-        }
+/*
+选择排序：
+第一次从待排序的元素中选出最小（最大）的元素放到起始位置
+再从待排序的元素中选出最大（最小）的元素放到已排序数组的起始位置（末尾位置）
+*/
+function selectSort(arr) {
+  if (!arr || !arr.length) {
+    return arr
+  }
+  let n = arr.length
+  for (let i = 0; i < n-1; i++) { // 默认最后一个元素是已排序部分
+    let minIndex = i
+    for (let j = i+1; j < n; j++) {
+      if (arr[j] < arr[minIndex]) {
+        minIndex = j
+      }
     }
-    return [...quickSort(left), pivot, ...quickSort(right)]
-}
-function quickSort2(list, left = 0, right = list.length -1) {
-    if (left < right) {
-        let pivotIndex = partition(list,left,right)
-        quickSort2(list, left, pivotIndex - 1)
-        quickSort2(list, pivotIndex + 1, right)
+    if (minIndex !== i) {
+      [arr[minIndex], arr[i]] = [arr[i], arr[minIndex]]
     }
-    return list
+  }
+  return arr
 }
-function partition(list, left, right) {
-    let pivot = list[right]
-    let i = left
-    for (let j = left; j < right; j++) {
-        if (list[j] < pivot) {
-            [list[i], list[j]] = [list[j], list[i]]
-            i++
-        }
+
+console.log(JSON.stringify(selectSort(arr)))
+/* 插入排序：将数组分成已排序和未排序两部分
+在已排序数组中，按照从后往前的顺序比较，将当前元素插入合适的位置，默认第一个元素是有序数组
+*/
+function insertSort(arr) {
+  let n = arr.length
+  for (let i = 1; i < n; i++) {
+    let temp = arr[i]
+    let j = i-1
+    while (j>=0 && temp < arr[j]) {
+      arr[j+1] = arr[j]
+      j--
     }
-    [list[i], list[right]] = [list[right], list[i]]
-    return i
+    arr[j+1] = temp
+  }
+  return arr
 }
-// console.log(quickSort([1,3,2,4,5,6,7,8,9]))
-console.log(quickSort2([1,3,2,4,5,6,7,8,9]))
+// console.log(JSON.stringify(insertSort(arr)))
+
+/* 
+归并排序：
+归并排序是一种分治算法，将数组分成两半，递归地对两半进行排序，然后合并两个已排序的子数组。
+时间复杂度：O(n log n)
+空间复杂度：O(n)
+稳定性：稳定
+*/
+function mergeSort(arr) {
+  // 边界条件检查
+  if (!arr || arr.length <= 1) {
+    return arr;
+  }
+  // 将数组分成两半
+  const mid = Math.floor(arr.length / 2);
+  const left = arr.slice(0, mid);
+  const right = arr.slice(mid);
+  
+  // 递归地对两半进行排序，然后合并
+  return merge(mergeSort(left), mergeSort(right));
+}
+
+// 合并两个已排序的数组
+function merge(left, right) {
+  const result = [];
+  let leftIndex = 0;
+  let rightIndex = 0;
+  
+  // 比较两个数组的元素，将较小的元素添加到结果数组中
+  while (leftIndex < left.length && rightIndex < right.length) {
+    if (left[leftIndex] <= right[rightIndex]) {
+      result.push(left[leftIndex]);
+      leftIndex++;
+    } else {
+      result.push(right[rightIndex]);
+      rightIndex++;
+    }
+  }
+  
+  // 将剩余的元素添加到结果数组中
+  return result.concat(left.slice(leftIndex), right.slice(rightIndex));
+}
+
+// 测试归并排序
+console.log('归并排序结果:', JSON.stringify(mergeSort(arr)));
