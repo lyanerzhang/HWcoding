@@ -40,7 +40,7 @@ function selectSort(arr) {
   return arr
 }
 
-console.log(JSON.stringify(selectSort(arr)))
+// console.log(JSON.stringify(selectSort(arr)))
 /* 插入排序：将数组分成已排序和未排序两部分
 在已排序数组中，按照从后往前的顺序比较，将当前元素插入合适的位置，默认第一个元素是有序数组
 */
@@ -67,39 +67,69 @@ function insertSort(arr) {
 稳定性：稳定
 */
 function mergeSort(arr) {
-  // 边界条件检查
   if (!arr || arr.length <= 1) {
-    return arr;
+    return arr
   }
-  // 将数组分成两半
-  const mid = Math.floor(arr.length / 2);
-  const left = arr.slice(0, mid);
-  const right = arr.slice(mid);
-  
-  // 递归地对两半进行排序，然后合并
-  return merge(mergeSort(left), mergeSort(right));
+  let mid = Math.floor(arr.length / 2)
+  let left = arr.slice(0, mid)
+  let right = arr.slice(mid)
+  return merge(mergeSort(left), mergeSort(right))
 }
-
-// 合并两个已排序的数组
-function merge(left, right) {
-  const result = [];
-  let leftIndex = 0;
-  let rightIndex = 0;
-  
-  // 比较两个数组的元素，将较小的元素添加到结果数组中
-  while (leftIndex < left.length && rightIndex < right.length) {
+function merge (left, right) {
+  let leftIndex = 0
+  let rightIndex = 0
+  let result = []
+  while(leftIndex < left.length && rightIndex < right.length) {
     if (left[leftIndex] <= right[rightIndex]) {
-      result.push(left[leftIndex]);
-      leftIndex++;
+      result.push(left[leftIndex])
+      leftIndex++
     } else {
-      result.push(right[rightIndex]);
-      rightIndex++;
+      result.push(right[rightIndex])
+      rightIndex++
     }
   }
-  
-  // 将剩余的元素添加到结果数组中
-  return result.concat(left.slice(leftIndex), right.slice(rightIndex));
+  return result.concat(left.slice(leftIndex), right.slice(rightIndex))
 }
 
 // 测试归并排序
-console.log('归并排序结果:', JSON.stringify(mergeSort(arr)));
+// console.log('归并排序结果:', JSON.stringify(mergeSort([2,5,0,6,8,1])));
+
+/*
+快速排序：
+*/
+// 1. 创建副本避免修改原数组
+const newArr = [...arr];
+  
+// 2. 递归辅助函数
+function _quickSort(arr, left, right) {
+  if (left < right) {
+    // 3. 获取分区点
+    const pivotIndex = partition(arr, left, right);
+    // 4. 递归排序左右子数组
+    _quickSort(arr, left, pivotIndex - 1);
+    _quickSort(arr, pivotIndex + 1, right);
+  }
+}
+  
+// 5. 分区函数（核心）
+function partition(arr, left, right) {
+  // 选择基准值
+  const pivot = arr[right];
+  // 小于基准值区域的边界
+  let i = left - 1;
+  // 遍历并交换元素
+  for (let j = left; j < right; j++) {
+    if (arr[j] <= pivot) {
+      i++;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+  
+  // 基准值归位
+  [arr[i + 1], arr[right]] = [arr[right], arr[i + 1]];
+  return i + 1;
+}
+  
+// 6. 调用辅助函数
+_quickSort(newArr, 0, newArr.length - 1);
+return newArr;
