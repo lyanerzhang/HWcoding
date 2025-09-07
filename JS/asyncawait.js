@@ -3,7 +3,6 @@ function asyncToGenerator(generatorFunc) {
   return function(...args) {
     // 创建 Generator 实例
     const generator = generatorFunc.apply(this, args);
-
     // 返回一个 Promise
     return new Promise((resolve, reject) => {
       // 定义递归函数处理迭代
@@ -14,25 +13,20 @@ function asyncToGenerator(generatorFunc) {
         } catch (error) {
           return reject(error);
         }
-
         const { value, done } = result;
-
         // 如果迭代完成，resolve 最终结果
         if (done) {
           return resolve(value);
         }
-
         // 否则，处理 value（期望是 Promise）
         // 将非 Promise 值包装成 Promise
         const promise = Promise.resolve(value);
-
         // 等待 Promise 完成后继续迭代
         promise.then(
           (val) => step('next', val),
           (err) => step('throw', err)
         );
       }
-
       // 开始迭代
       step('next');
     });

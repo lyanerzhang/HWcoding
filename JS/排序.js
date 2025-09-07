@@ -97,39 +97,69 @@ function merge (left, right) {
 /*
 快速排序：
 */
-// 1. 创建副本避免修改原数组
-const newArr = [...arr];
-  
-// 2. 递归辅助函数
-function _quickSort(arr, left, right) {
+let newArr = [...arr]
+function quickSort(arr, left, right) {
   if (left < right) {
-    // 3. 获取分区点
-    const pivotIndex = partition(arr, left, right);
-    // 4. 递归排序左右子数组
-    _quickSort(arr, left, pivotIndex - 1);
-    _quickSort(arr, pivotIndex + 1, right);
+    let pivotIndex = partition(arr, left, right)
+    quickSort(arr, left, pivotIndex-1)
+    quickSort(arr, pivotIndex+1, right)
   }
 }
-  
-// 5. 分区函数（核心）
 function partition(arr, left, right) {
-  // 选择基准值
-  const pivot = arr[right];
-  // 小于基准值区域的边界
-  let i = left - 1;
-  // 遍历并交换元素
+  let pivot = arr[right]
+  let i = left - 1
   for (let j = left; j < right; j++) {
     if (arr[j] <= pivot) {
-      i++;
-      [arr[i], arr[j]] = [arr[j], arr[i]];
+      i++
+      [arr[j], arr[i]] = [arr[i], arr[j]]
     }
   }
-  
-  // 基准值归位
-  [arr[i + 1], arr[right]] = [arr[right], arr[i + 1]];
-  return i + 1;
+  [arr[i+1], arr[right]] = [arr[right], arr[i+1]]
+  return i+1
 }
+quickSort(newArr, 0, newArr.length-1)
+// console.log(newArr)
+
+/*
+希尔排序：
+希尔排序是插入排序的一种改进版本，通过比较相距一定间隔的元素来进行排序，
+逐步减小这个间隔直到为1，最终完成排序。
+时间复杂度：取决于间隔序列，平均约为O(n^1.3)，最坏情况下为O(n²)
+空间复杂度：O(1)
+稳定性：不稳定
+*/
+function shellSort(arr) {
+  if (!arr || arr.length <= 1) {
+    return arr;
+  }
   
-// 6. 调用辅助函数
-_quickSort(newArr, 0, newArr.length - 1);
-return newArr;
+  const n = arr.length;
+  let gap = Math.floor(n / 2); // 初始间隔为数组长度的一半
+  
+  // 逐渐减小间隔
+  while (gap > 0) {
+    // 对每个间隔进行插入排序
+    for (let i = gap; i < n; i++) {
+      let temp = arr[i];
+      let j = i;
+      
+      // 对间隔为gap的元素进行插入排序
+      while (j >= gap && arr[j - gap] > temp) {
+        arr[j] = arr[j - gap];
+        j -= gap;
+      }
+      
+      arr[j] = temp;
+    }
+    console.log(arr)
+    gap = Math.floor(gap / 2); // 减小间隔
+  }
+  
+  return arr;
+}
+
+// 测试希尔排序
+const shellSortArr = [3,4,1,7,5,6];
+console.log('希尔排序结果:', JSON.stringify(shellSort([...shellSortArr])));
+
+
