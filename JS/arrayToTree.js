@@ -38,25 +38,20 @@ const flatArray = [
     { id: 6, name: 'F', parentId: 3 }
 ];
 
-function arrayToTree(list, options = {}) {
-    const {
-        idKey = 'id',
-        parentKey = 'parentId',
-        childrenKey = 'children'
-    } = options;
+function arrayToTree(list) {
     const nodeMap = new Map();
     const roots = [];
     for (const items of list) {
-        const node = {...items, [childrenKey]: []}
-        nodeMap.set(items[idKey], node)
+        const node = {...items, children: []}
+        nodeMap.set(items.id, node)
     }
     for (let node of nodeMap.values()) {
-        const parentId = node[parentKey]
+        const parentId = node.parentId
         if (parentId) {
             // 找到父节点
             const parent = nodeMap.get(parentId)
             if (parent) {
-                parent[childrenKey].push(node)
+                parent.children.push(node)
             } else {
                 roots.push(node)
             }
