@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="fatherBox">
+        <div id="childBox"></div>
+    </div>
+</body>
+</html>
+<style>
+    #fatherBox{
+        width: 400px;
+        height: 400px;
+        background-color: aqua;
+    }
+    #childBox{
+        width: 200px;
+        height: 200px;
+        background-color: aquamarine;
+    }
+</style>
+<script>
+    <!--
+    根据 DOM 标准， 
+    addEventListener 方法的第三个参数 useCapture 默认为 false ，
+    这意味着如果不明确指定，事件监听器会在事件冒泡阶段触发，而不是捕获阶段 
+     -->
+const fatherBox = document.getElementById("fatherBox")
+const childBox = document.getElementById("childBox")
+
+ window.addEventListener("click", function () {
+    console.log("捕获 window");
+}, false);
+
+document.addEventListener("click", function () {
+    console.log("捕获 document");
+}, false);
+
+document.documentElement.addEventListener("click", function () {
+    console.log("捕获 html");
+}, false);
+
+document.body.addEventListener("click", function () {
+    console.log("捕获 body");
+}, false);
+
+fatherBox.addEventListener("click", function () {
+    console.log("捕获 father");
+}, false);
+
+childBox.addEventListener("click", function () {
+    console.log("捕获 child");
+}, false);
+</script>

@@ -30,3 +30,15 @@ function selectSort(arr) {
   return arr
 }
 console.log(selectSort([3,4,1,7,5,6]))
+
+function myBind (context=window, ...args) {
+  let self = this
+  function fBind(...innerArgs) {
+    self.apply(
+      this instanceof fBind ? this : context,
+      args.concat(innerArgs)
+    )
+  }
+  fBind.prototype = Object.create(this.prototype)
+  return fBind
+}
