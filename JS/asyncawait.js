@@ -56,17 +56,52 @@ function* myGenerator() {
 const myAsyncFunction = asyncToGenerator(myGenerator);
 
 // 调用并处理结果
-myAsyncFunction()
-  .then(result => console.log('最终结果:', result))
-  .catch(error => console.error('错误:', error));
+// myAsyncFunction()
+//   .then(result => console.log('最终结果:', result))
+//   .catch(error => console.error('错误:', error));
 
 // 3. 对比原生 async/await
-async function nativeAsyncFunction() {
-  const user = await fetchData(1000, { id: 1, name: 'Alice' });
-  console.log('用户数据:', user);
+// async function nativeAsyncFunction() {
+//   const user = await fetchData(1000, { id: 1, name: 'Alice' });
+//   console.log('用户数据:', user);
 
-  const posts = await fetchData(1500, [{ id: 1, title: 'Post 1' }, { id: 2, title: 'Post 2' }]);
-  console.log('文章数据:', posts);
+//   const posts = await fetchData(1500, [{ id: 1, title: 'Post 1' }, { id: 2, title: 'Post 2' }]);
+//   console.log('文章数据:', posts);
 
-  return { user, posts };
+//   return { user, posts };
+// }
+
+
+/* 以下为简化版 */
+function delay(ms) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve()
+    }, ms)
+  })
 }
+
+function* generator() {
+  console.log('start')
+  yield delay(1000)
+  console.log('after 1 second')
+  yield delay(2000)
+  console.log('after 2 more seconds')
+}
+function myAsync(generatorFun) {
+  const iterator = generatorFun()
+  function handle(iteratorResult) {
+    if (iteratorResult.done) {
+      return Promise.resolve(iteratorResult.value)
+    }
+    return Promise.resolve(iteratorResult.value).then(res => {
+      return handle(iterator.next(res))
+    })
+  }
+  return handle(iterator.next())
+}
+myAsync(function () {
+  return generator()
+}).then(() => {
+  console.log("all done")
+})

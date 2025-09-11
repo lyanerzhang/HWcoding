@@ -11,6 +11,7 @@
 </body>
 </html>
 <script>
+    <!-- 内存泄漏：当不在使用的对象仍被引用，导致内存无法被回收 -->
     let res = []
 function fn1() {
   let a = new Array(1000000).fill(1)

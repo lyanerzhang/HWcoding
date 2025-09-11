@@ -1,24 +1,49 @@
-function promiseFinall(callback) {
-  const P = this.constructor
-  return this.then(
-    (value) => P.resolve(callback()).then(() => value),
-  )
-}
-
-const arr = ['4.3.5','4.3.4.5','2.3.3','0.302.1','0.1.1']
-function sortVersion() {
-  return arr.sort((a, b) => {
-    let aparts = a.split('.')
-    let bparts = b.split('.')
-    let maxLen = Math.max(aparts.length, bparts.length)
-    for (let i = 0; i < maxLen; i++) {
-      let anum = aparts[i] || 0
-      let bnum = bparts[i] || 0
-      if (anum !== bnum) {
-        return anum - bnum
-      }
+const obj = {
+  a: '1',
+  b: '2',
+  *[Symbol.iterator]() {
+    let keys = Object.keys(this)
+    for (let i = 0; i < keys.length; i++) {
+      yield this[keys[i]]
     }
-    return 0
-  })
+  }
 }
-console.log(sortVersion())
+// function* iteratorObj(obj) {
+//   let keys = Object.keys(obj)
+//   for (let i = 0; i < keys.length; i++) {
+//     yield [keys[i], obj[keys[i]]]
+//   }
+// }
+// iteratorObj(obj)
+const [a, b] = obj
+console.log(a, b)
+
+Promise.resolve().then(() => {
+  console.log(0)
+  return Promise.resolve(4)
+}).then((res) => {
+  console.log(res)
+})
+/* 等同于
+Promise.resolve().then(() => {
+  console.log(0)
+  return Promise.resolve(4)
+})
+  .then()
+  .then()
+  .then((res) => {
+  console.log(res)
+})
+ */
+
+Promise.resolve().then(() => {
+  console.log(1)
+}).then(() => {
+  console.log(2)
+}).then(() => {
+  console.log(3)
+}).then(() => {
+  console.log(5)
+}).then(() =>{
+  console.log(6)
+})

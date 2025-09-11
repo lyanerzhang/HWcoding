@@ -13,7 +13,8 @@
         <li>.</li>
     </ul>
     <div id="box">
-        <div id="content"></div>
+        <!-- <div id="content"></div> -->
+        <div id="draggable" style="width: 100px; height: 100px; left: 0px; top: 0px;background-color: #0f0; position: absolute; cursor: pointer;">拖拽我</div>
     </div>
 </body>
 </html>
@@ -24,12 +25,11 @@
         padding: 20px;
         border: 2px solid black;
         overflow: scroll;
-        background-color: pink;
+        position: relative;
     }
     #content {
         width: 400px;
         height: 400px;
-        background-color: red;
     }
 </style>
 <script>
@@ -45,4 +45,50 @@
     <!-- 返回元素内容的实际高度、宽度，包括溢出内容的尺寸 -->
     console.log("scrollWidth", box.scrollWidth) // 440
     console.log("scrollHeight", box.scrollHeight)
+
+    let selected = null; // 当前被选中的拖拽元素
+    let x_pos = 0; // 初始X位置
+    let y_pos = 0; // 初始Y位置
+    let x_elem = 0; // 鼠标按下时的X位置
+    let y_elem = 0; // 鼠标按下时的Y位置
+
+    // 绑定mousedown事件
+    document.getElementById("draggable").addEventListener("mousedown", dragMouseDown, false);
+
+    function dragMouseDown(e) {
+        console.log(22)
+        e = e || window.event;
+        e.preventDefault(); // 阻止默认行为（如链接的跳转）
+        // 获取拖拽的元素
+        selected = this;
+        x_elem = x_pos = e.clientX - parseInt(selected.style.left, 10);
+        console.log('x_elem', selected.style.left)
+        y_elem = y_pos = e.clientY - parseInt(selected.style.top, 10);
+
+        // 绑定mousemove和mouseup事件到整个文档，以便在整个页面上拖动
+        document.documentElement.addEventListener("mousemove", dragMouseMove, false);
+        document.documentElement.addEventListener("mouseup", closeDragElement, false);
+    }
+
+    function dragMouseMove(e) {
+        console.log("mow")
+        e = e || window.event;
+        e.preventDefault();
+        // 计算新的位置
+        x_pos = e.clientX - x_elem;
+        y_pos = e.clientY - y_elem;
+
+        console.log("xpos", x_pos, e.clientX, x_elem)
+
+        // 设置元素的新位置
+        selected.style.left = x_pos + "px";
+        selected.style.top = y_pos + "px";
+    }
+
+    function closeDragElement() {
+        // 停止移动时，移除mousemove和mouseup事件监听器
+        document.documentElement.removeEventListener("mousemove", dragMouseMove, false);
+        document.documentElement.removeEventListener("mouseup", closeDragElement, false);
+        selected = null;
+    }
 </script>
