@@ -169,8 +169,10 @@ function heapSort(arr) {
   for (let i = mid; i >= 0; i--) {
     heapify(arr, i, n)
   }
-  for (let i = n - 1; i >= 1; i--) {
-    [arr[i], arr[0]] = [arr[0], arr[i]]
+  console.log("大根堆结果", arr)
+  // 排序
+  for (let i = n-1; i >= 1; i--) {
+    [arr[0], arr[i]] = [arr[i], arr[0]]
     heapify(arr, 0, --n)
   }
   return arr
@@ -191,4 +193,111 @@ function heapify(arr, i, n) {
     heapify(arr, largest, n)
   }
 }
-console.log('堆排序结果:', JSON.stringify(heapSort([30,27,18,48,60,7,51,19,48,53])));
+// console.log('堆排序结果:', JSON.stringify(heapSort([30,27,18,48,60,7,51,19,48,53])));
+
+/*
+8-桶排序：
+桶排序是一种分布式排序算法，将元素分散到一定数量的桶中，然后对每个桶内的元素进行排序，
+最后按顺序合并各个桶的元素。
+时间复杂度：平均O(n + k)，最坏O(n²)，其中k为桶的数量
+空间复杂度：O(n + k)
+稳定性：取决于桶内排序算法的选择
+*/
+function bucketSort(arr, bucketCount = 5) {
+  if (!arr || arr.length <= 1) {
+    return arr;
+  }
+  
+  // 1. 找出数组的最大值和最小值
+  const min = Math.min(...arr);
+  const max = Math.max(...arr);
+  
+  // 2. 计算每个桶的范围
+  const bucketSize = (max - min + 1) / bucketCount;
+  
+  // 3. 创建桶（二维数组）
+  const buckets = Array(bucketCount).fill().map(() => []);
+  
+  // 4. 将元素分配到各个桶中
+  for (let i = 0; i < arr.length; i++) {
+    // 计算元素应该放入哪个桶
+    const bucketIndex = Math.floor((arr[i] - min) / bucketSize);
+    // 确保索引不越界
+    const safeIndex = Math.min(bucketIndex, bucketCount - 1);
+    buckets[safeIndex].push(arr[i]);
+  }
+  
+  // 5. 对每个桶内的元素进行排序，并合并结果
+  const result = [];
+  for (let i = 0; i < bucketCount; i++) {
+    // 对每个桶使用插入排序（也可以用其他排序算法）
+    insertionSortForBucket(buckets[i]);
+    // 将排序后的桶元素合并到结果数组
+    result.push(...buckets[i]);
+  }
+  
+  return result;
+}
+
+// 桶排序中用于排序单个桶的插入排序实现
+function insertionSortForBucket(arr) {
+  for (let i = 1; i < arr.length; i++) {
+    const temp = arr[i];
+    let j = i - 1;
+    while (j >= 0 && arr[j] > temp) {
+      arr[j + 1] = arr[j];
+      j--;
+    }
+    arr[j + 1] = temp;
+  }
+}
+
+// 桶排序过程模拟（数组[3,4,1,7,5,6]）
+/*
+桶排序对数组[3,4,1,7,5,6]的排序过程：
+
+1. 找出数组的最小值(1)和最大值(7)
+
+2. 计算桶数量和每个桶的范围
+   - 假设桶数量为5
+   - 桶范围 = (7 - 1 + 1) / 5 = 1.4
+   - 桶0: [1, 2.4)
+   - 桶1: [2.4, 3.8)
+   - 桶2: [3.8, 5.2)
+   - 桶3: [5.2, 6.6)
+   - 桶4: [6.6, 8)
+
+3. 将元素分配到桶中
+   - 3 → 计算索引: floor((3-1)/1.4) = floor(1.43) = 1 → 桶1
+   - 4 → 计算索引: floor((4-1)/1.4) = floor(2.14) = 2 → 桶2
+   - 1 → 计算索引: floor((1-1)/1.4) = 0 → 桶0
+   - 7 → 计算索引: floor((7-1)/1.4) = floor(4.29) = 4 → 桶4
+   - 5 → 计算索引: floor((5-1)/1.4) = floor(2.86) = 2 → 桶2
+   - 6 → 计算索引: floor((6-1)/1.4) = floor(3.57) = 3 → 桶3
+
+   分配后各桶内容:
+   - 桶0: [1]
+   - 桶1: [3]
+   - 桶2: [4, 5]
+   - 桶3: [6]
+   - 桶4: [7]
+
+4. 对每个桶内的元素进行排序
+   - 桶0: [1] (已排序)
+   - 桶1: [3] (已排序)
+   - 桶2: [4, 5] → 排序后: [4, 5]
+   - 桶3: [6] (已排序)
+   - 桶4: [7] (已排序)
+
+5. 按顺序合并各个桶的元素
+   最终排序结果: [1, 3, 4, 5, 6, 7]
+*/
+
+// 测试桶排序
+const bucketSortArr = [3, 4, 1, 7, 5, 6];
+console.log('桶排序结果:', JSON.stringify(bucketSort([...bucketSortArr])));
+
+/* 
+桶排序：
+
+ */
