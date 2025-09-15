@@ -16,6 +16,7 @@
         <!-- <div id="content"></div> -->
         <div id="draggable" style="width: 100px; height: 100px; left: 0px; top: 0px;background-color: #0f0; position: absolute; cursor: pointer;">拖拽我</div>
     </div>
+<p>这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本</p >
 </body>
 </html>
 <style>
@@ -30,6 +31,16 @@
     #content {
         width: 400px;
         height: 400px;
+    }
+    p{
+        overflow: hidden;
+        line-height: 40px;
+        width:400px;
+        height:40px;
+        border:1px solid red;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: #333;
     }
 </style>
 <script>
