@@ -3,7 +3,8 @@ Function.prototype.myBind = function(context = window, ...args) {
     // 返回的函数，可以当做普通函数调用，即window调用；也可以当做构造函数调用，即new调用
     let fBound = function (...innerArgs) {
         self.apply(
-            this instanceof fBound ? this : context, // 此时的this在fBound被调用时决定。作为普通函数调用时，this指向window；作为构造函数调用时，this指向new出来的实例对象
+            this instanceof fBound ? this : context, // 此时的this在fBound被调用时决定。
+            // 作为普通函数调用时，this指向window；作为构造函数调用时，this指向new出来的实例对象
             args.concat(innerArgs)
         )
     }
