@@ -7,7 +7,7 @@
 */
 function concurRequest(urls: string[], maxCount: number): Promise<any[]> {
   /* 
-    计数器：表示当前正在请求的数量
+    计数器：表示已经完成的请求的数量
     索引：表示下一个要发送的请求
     其中一个请求，请求成功｜结束，都需要返回对应的结果，其次，可以添加新的请求
     当索引 < urls 数组长度 &&  计数器 < maxCount 时，发送新的请求
