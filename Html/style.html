@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <canvas id="canvas" width="700" height="550"></canvas>
+    <div class="item">
+        <span class="label">单行单行文本文本单行文本文本文本文本试试</span>：
+        <span class="value">休息休息休息下</span>
+    </div>
+    <div class="item">
+        <span class="label1">单行单行文本文本单行文本文本文本文本试试</span>：
+        <span class="value">休息休息休息下</span>
+    </div>
+</body>
+<script type="text/javascript">
+    let canvas = document.getElementById("canvas");
+    let ctx = canvas.getContext("2d");
+    let left = 0;
+    let timer = setInterval(function(){
+        ctx.clearRect(0,0,700,550);
+        ctx.beginPath();
+        ctx.fillStyle = "#ccc";
+        ctx.fillRect(left,0,100,100);
+        ctx.stroke();
+        if(left>700){
+            clearInterval(timer);
+        }
+        left += 1;
+    },16);
+</script>
+<style>
+*{
+    margin:0;
+    padding:0;
+}
+.item {
+    margin-bottom: 8px;
+    .label {
+        display: inline-block;
+        height: 100%;
+        width: 100px;
+        text-align: justify; /* 对最后一行无效 */
+        vertical-align: top;
+    }
+    /*可以通过伪元素新增一行，使text-align: justify;对以上所有行生效*/
+    .label::after {
+        display: inline-block;
+        width: 100%;
+        content: '';
+        height: 0;
+    }
+    .label1{
+        display: inline-block;
+        height: 100%;
+        max-width: 100px;
+        text-align: justify;
+        text-align-last: justify; /*是一段文本中最后一行被强制换行前的对齐规则*/
+        border: 1px solid rebeccapurple;
+    }
+    .value {
+        padding-right: 10px;
+    }
+}
+</style>
+</html>
