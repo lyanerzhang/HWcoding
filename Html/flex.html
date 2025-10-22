@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <div id="box">
+        <div class="item1">item1</div>
+        <div class="item2">item2item2item2</div>
+        <div class="item3">item3</div>
+    </div>
+    <div class="square">宽高自适应的正方形</div>
+    <div class="ellipsis">这是一些文本这是一些文本这是
+        一些文本这是一些文本这是一些文本这是一些文本这是
+        一些文本这是一些文本这是一些文本这是一些文本
+    </div>
+    <div class="container">
+        <div class="list"></div>
+        <div class="list"></div>
+        <div class="list"></div>
+        <div class="list"></div>
+        <div class="list"></div>
+        <div class="list"></div>
+        <div class="list"></div>
+    </div>
+    <div class="contentBox">contentBox</div>
+    <div class="borderBox">borderBox</div>
+</body>
+<style>
+    #box {
+        border: 1px solid red;
+        width: 500px;
+        height: 200px;
+        display: flex;
+    }
+    .item1{
+        /* width: 100px; */
+        background-color: antiquewhite;
+    }
+    .item2{
+        /* width: 50px; */
+        background-color: aqua;
+    }
+    .item3{
+        flex: 1;
+        background-color: aquamarine;
+    }
+    .square {
+        width: 10%;
+        height: 10vw;
+        background-color: #0f0;
+    }
+    .ellipsis {
+        width: 100px;
+        border: 1px solid #0f0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display:-webkit-box;
+        -webkit-box-orient:vertical;
+        -webkit-line-clamp:3;
+    }
+    .container {
+        border: 1px solid yellowgreen;
+        width: 200px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+    .list {
+        width: 30px;
+        height: 100px;
+        background-color: skyblue;
+        margin: 10px;
+    }
+    /* 最后一项margin-right:auto */
+    /* .list:last-child {
+        margin-right: auto;
+    }*/
+    /* 使用伪元素辅助左对齐 */
+    .container::after {
+        content: '';
+        flex: auto;    /* 或者flex: 1 */
+    }
+    .contentBox{
+        width: 200px;
+        padding: 20px;
+        border: 5px solid black;
+        margin: 10px;
+        background-color: #0f0;
+    }
+    .borderBox{
+        width: 200px;
+        padding: 20px;
+        border: 5px solid black;
+        margin: 10px;
+        box-sizing: border-box;
+        background-color: cadetblue;
+    }
+</style>
+</html>
