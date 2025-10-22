@@ -16,6 +16,21 @@
         <span class="label1">单行单行文本文本单行文本文本文本文本试试</span>：
         <span class="value">休息休息休息下</span>
     </div>
+    <div class="box">
+        <div class="left">左边</div>
+        <div class="right">右边</div>
+    </div>
+    <p>Haha</p >
+    <p>Hehe</p >
+    <div class="par">
+        <div class="child"></div>
+        <div class="child"></div>
+    </div>
+    <div class="wrap">
+        <div class="left">左侧</div>
+        <div class="right">右侧</div>
+        <div class="middle">中间</div>
+    </div>
 </body>
 <script type="text/javascript">
     let canvas = document.getElementById("canvas");
@@ -34,6 +49,63 @@
     },16);
 </script>
 <style>
+.box{
+    overflow: hidden;
+}
+.wrap {
+    background: #eee;
+    overflow: hidden;
+    padding: 20px;
+    height: 200px;
+}
+.left {
+    width: 200px;
+    height: 200px;
+    float: left;
+    background: coral;
+}
+.right {
+    width: 120px;
+    height: 200px;
+    float: right;
+    background: lightblue;
+}
+.middle {
+    margin-left: 220px;
+    height: 200px;
+    background: lightpink;
+    margin-right: 140px;
+}
+p {
+    color: #f55;
+    background: #fcc;
+    width: 200px;
+    line-height: 100px;
+    text-align:center;
+    margin: 100px;
+}
+.left {
+    float: left;
+    width: 200px;
+    background-color: gray;
+    height: 400px;
+}
+.right {
+    margin-left: 210px;
+    background-color: lightgray;
+    height: 200px;
+}
+.par {
+    border: 5px solid #fcc;
+    width: 300px;
+}
+
+.child {
+    border: 5px solid #f66;
+    width:100px;
+    height: 100px;
+    float: left;
+}
 *{
     margin:0;
     padding:0;
