@@ -1,33 +1,33 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-</head>
-<body>
+  </head>
+  <body>
     <button onclick="myClick()">点击</button>
-</body>
+  </body>
 </html>
 <script>
-    <!-- 内存泄漏：当不在使用的对象仍被引用，导致内存无法被回收 -->
-    let res = []
-function fn1() {
-  let a = new Array(1000000).fill(1)
-  let b = 3
-  function fn2() {
-    let c = [1,2,3]
+  <!-- 内存泄漏：当不在使用的对象仍被引用，导致内存无法被回收 -->
+  let res = [];
+  function fn1() {
+    let a = new Array(1000000).fill(1);
+    let b = 3;
+    function fn2() {
+      let c = [1, 2, 3];
+    }
+    fn2();
+    return a;
   }
-  fn2()
-  return a
-}
-function myClick() {
-    console.log("被点击了")
+  function myClick() {
+    console.log("被点击了");
     // res.push(fn1())
-}
-document.querySelector('button').addEventListener('click', function() {
-    let obj = new Array(1000000)
+  }
+  document.querySelector("button").addEventListener("click", function () {
+    let obj = new Array(1000000);
     // console.log(obj);
-})
+  });
 </script>

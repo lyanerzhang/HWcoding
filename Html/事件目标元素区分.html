@@ -1,157 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>事件目标元素区分示例</title>
     <style>
-        .container {
-            width: 400px;
-            height: 400px;
-            background-color: #e0e0e0;
-            border: 2px solid #333;
-            padding: 20px;
-            margin: 20px;
-        }
-        
-        .box {
-            width: 200px;
-            height: 200px;
-            background-color: #4CAF50;
-            border: 2px solid #2E7D32;
-            margin: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-        
-        .inner-box {
-            width: 100px;
-            height: 100px;
-            background-color: #FF9800;
-            border: 2px solid #F57C00;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-        
-        .log {
-            background-color: #f5f5f5;
-            border: 1px solid #ddd;
-            padding: 10px;
-            margin: 10px;
-            font-family: monospace;
-            font-size: 12px;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        
-        .clear-btn {
-            background-color: #f44336;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            margin: 10px;
-            cursor: pointer;
-            border-radius: 4px;
-        }
-        
-        .clear-btn:hover {
-            background-color: #d32f2f;
-        }
+      .container {
+        width: 400px;
+        height: 400px;
+        background-color: #e0e0e0;
+        border: 2px solid #333;
+        padding: 20px;
+        margin: 20px;
+      }
+
+      .box {
+        width: 200px;
+        height: 200px;
+        background-color: #4caf50;
+        border: 2px solid #2e7d32;
+        margin: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .inner-box {
+        width: 100px;
+        height: 100px;
+        background-color: #ff9800;
+        border: 2px solid #f57c00;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .log {
+        background-color: #f5f5f5;
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin: 10px;
+        font-family: monospace;
+        font-size: 12px;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      .clear-btn {
+        background-color: #f44336;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 10px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .clear-btn:hover {
+        background-color: #d32f2f;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <h1>事件目标元素区分示例</h1>
     <p>点击下面的绿色或橙色区域，观察控制台输出</p>
-    
+
     <div class="container" id="container">
-        <div class="box" id="outerBox">
-            <div class="inner-box" id="innerBox">
-                点击我
-            </div>
-        </div>
+      <div class="box" id="outerBox">
+        <div class="inner-box" id="innerBox">点击我</div>
+      </div>
     </div>
-    
+
     <button class="clear-btn" onclick="clearLog()">清空日志</button>
-    
+
     <div class="log" id="log"></div>
 
     <script>
-        const container = document.getElementById('container');
-        const outerBox = document.getElementById('outerBox');
-        const innerBox = document.getElementById('innerBox');
-        const logDiv = document.getElementById('log');
+      const container = document.getElementById("container");
+      const outerBox = document.getElementById("outerBox");
+      const innerBox = document.getElementById("innerBox");
+      const logDiv = document.getElementById("log");
 
-        function log(message) {
-            const timestamp = new Date().toLocaleTimeString();
-            logDiv.innerHTML += `[${timestamp}] ${message}<br>`;
-            logDiv.scrollTop = logDiv.scrollHeight;
+      function log(message) {
+        const timestamp = new Date().toLocaleTimeString();
+        logDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+        logDiv.scrollTop = logDiv.scrollHeight;
+      }
+
+      function clearLog() {
+        logDiv.innerHTML = "";
+      }
+
+      // 为每个元素添加事件监听器
+      container.addEventListener("click", function (event) {
+        log("=== Container 事件处理 ===");
+        log(`event.target: ${event.target.id || event.target.tagName}`);
+        log(`event.currentTarget: ${event.currentTarget.id || event.currentTarget.tagName}`);
+        log(`this: ${this.id || this.tagName}`);
+        log(`target === currentTarget: ${event.target === event.currentTarget}`);
+        log("========================");
+      });
+
+      outerBox.addEventListener("click", function (event) {
+        log("=== Outer Box 事件处理 ===");
+        log(`event.target: ${event.target.id || event.target.tagName}`);
+        log(`event.currentTarget: ${event.currentTarget.id || event.currentTarget.tagName}`);
+        log(`this: ${this.id || this.tagName}`);
+        log(`target === currentTarget: ${event.target === event.currentTarget}`);
+        log("========================");
+      });
+
+      innerBox.addEventListener("click", function (event) {
+        log("=== Inner Box 事件处理 ===");
+        log(`event.target: ${event.target.id || event.target.tagName}`);
+        log(`event.currentTarget: ${event.currentTarget.id || event.currentTarget.tagName}`);
+        log(`this: ${this.id || this.tagName}`);
+        log(`target === currentTarget: ${event.target === event.currentTarget}`);
+        log("========================");
+      });
+
+      // 演示事件委托
+      container.addEventListener("click", function (event) {
+        // 使用事件委托处理特定元素
+        if (event.target.id === "innerBox") {
+          log("🎯 通过事件委托检测到 innerBox 被点击");
+        } else if (event.target.id === "outerBox") {
+          log("🎯 通过事件委托检测到 outerBox 被点击");
         }
+      });
 
-        function clearLog() {
-            logDiv.innerHTML = '';
-        }
+      // 演示阻止事件冒泡
+      innerBox.addEventListener("click", function (event) {
+        log("🛑 Inner Box: 阻止事件冒泡");
+        event.stopPropagation();
+      });
 
-        // 为每个元素添加事件监听器
-        container.addEventListener('click', function(event) {
-            log('=== Container 事件处理 ===');
-            log(`event.target: ${event.target.id || event.target.tagName}`);
-            log(`event.currentTarget: ${event.currentTarget.id || event.currentTarget.tagName}`);
-            log(`this: ${this.id || this.tagName}`);
-            log(`target === currentTarget: ${event.target === event.currentTarget}`);
-            log('========================');
-        });
+      // 演示事件捕获阶段
+      container.addEventListener(
+        "click",
+        function (event) {
+          log("📥 Container 捕获阶段");
+        },
+        true
+      ); // 第三个参数为 true，表示捕获阶段
 
-        outerBox.addEventListener('click', function(event) {
-            log('=== Outer Box 事件处理 ===');
-            log(`event.target: ${event.target.id || event.target.tagName}`);
-            log(`event.currentTarget: ${event.currentTarget.id || event.currentTarget.tagName}`);
-            log(`this: ${this.id || this.tagName}`);
-            log(`target === currentTarget: ${event.target === event.currentTarget}`);
-            log('========================');
-        });
+      outerBox.addEventListener(
+        "click",
+        function (event) {
+          log("📥 Outer Box 捕获阶段");
+        },
+        true
+      );
 
-        innerBox.addEventListener('click', function(event) {
-            log('=== Inner Box 事件处理 ===');
-            log(`event.target: ${event.target.id || event.target.tagName}`);
-            log(`event.currentTarget: ${event.currentTarget.id || event.currentTarget.tagName}`);
-            log(`this: ${this.id || this.tagName}`);
-            log(`target === currentTarget: ${event.target === event.currentTarget}`);
-            log('========================');
-        });
-
-        // 演示事件委托
-        container.addEventListener('click', function(event) {
-            // 使用事件委托处理特定元素
-            if (event.target.id === 'innerBox') {
-                log('🎯 通过事件委托检测到 innerBox 被点击');
-            } else if (event.target.id === 'outerBox') {
-                log('🎯 通过事件委托检测到 outerBox 被点击');
-            }
-        });
-
-        // 演示阻止事件冒泡
-        innerBox.addEventListener('click', function(event) {
-            log('🛑 Inner Box: 阻止事件冒泡');
-            event.stopPropagation();
-        });
-
-        // 演示事件捕获阶段
-        container.addEventListener('click', function(event) {
-            log('📥 Container 捕获阶段');
-        }, true); // 第三个参数为 true，表示捕获阶段
-
-        outerBox.addEventListener('click', function(event) {
-            log('📥 Outer Box 捕获阶段');
-        }, true);
-
-        innerBox.addEventListener('click', function(event) {
-            log('📥 Inner Box 捕获阶段');
-        }, true);
+      innerBox.addEventListener(
+        "click",
+        function (event) {
+          log("📥 Inner Box 捕获阶段");
+        },
+        true
+      );
     </script>
-</body>
+  </body>
 </html>
-

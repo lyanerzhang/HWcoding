@@ -29,82 +29,79 @@
 ]
 */
 const tree = [
-    {
-        "id":1,
-        "name":"A",
-        "parentId":null,
-        "children":[
-            {
-                "id":2,
-                "name":"B",
-                "parentId":1,
-                "children":[
-                    {
-                        "id":4,
-                        "name":"D",
-                        "parentId":2,
-                        "children":[]
-                    }
-                ]
-            },
-            {
-                "id":3,
-                "name":"C",
-                "parentId":1,
-                "children":[
-                    {
-                        "id":6,
-                        "name":"F",
-                        "parentId":3,
-                        "children":[]
-                    }
-                ]
-            }
+  {
+    id: 1,
+    name: "A",
+    parentId: null,
+    children: [
+      {
+        id: 2,
+        name: "B",
+        parentId: 1,
+        children: [
+          {
+            id: 4,
+            name: "D",
+            parentId: 2,
+            children: []
+          }
         ]
-    },
-    {
-        "id":5,
-        "name":"E",
-        "parentId":null,
-        "children":[]
-    }
-]
+      },
+      {
+        id: 3,
+        name: "C",
+        parentId: 1,
+        children: [
+          {
+            id: 6,
+            name: "F",
+            parentId: 3,
+            children: []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 5,
+    name: "E",
+    parentId: null,
+    children: []
+  }
+];
 
 function treeToArr1(trees) {
-    let arr = []
-    function dfs(nodes) {
-        for (let node of nodes) {
-            if (node.children && node.children.length) {
-                dfs(node.children)
-            }
-            arr.push({
-                id: node.id,
-                name: node.name,
-                parentId: node.parentId
-            })
-        }
+  let arr = [];
+  function dfs(nodes) {
+    for (let node of nodes) {
+      if (node.children && node.children.length) {
+        dfs(node.children);
+      }
+      arr.push({
+        id: node.id,
+        name: node.name,
+        parentId: node.parentId
+      });
     }
-    dfs(trees)
-    console.log(arr)
-    return arr
+  }
+  dfs(trees);
+  console.log(arr);
+  return arr;
 }
-treeToArr1(tree)
-
-
-
+treeToArr1(tree);
 
 function treeToArray(tree) {
-    const array = []
-    const dfs = (tree) => {
-        tree.forEach(item => {
-            if (item.children && item.children.length) {
-                dfs(item.children)
-            }
-            delete item.children
-            array.push(item)
-        })
-    }
-    dfs(tree)
-    return array
+  const array = [];
+  const dfs = tree => {
+    tree.forEach(item => {
+      if (item.children && item.children.length) {
+        dfs(item.children);
+      }
+      delete item.children;
+      array.push(item);
+    });
+  };
+  dfs(tree);
+  return array;
 }
 // console.log(JSON.stringify(treeToArray(tree)))

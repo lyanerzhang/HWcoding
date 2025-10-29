@@ -1,25 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<body>
-  <div style="height: 1000px; background: lightblue;">
-    <p>页面顶部内容</p>
-    <button onclick="scrollToFooter()">滚动到底部元素</button>
-  </div>
-  
-  <div id="footer" style="height: 200px; background: lightcoral; margin-top: 500px;">
-    <h2>这是底部元素</h2>
-    <p>滚动到这里了！</p>
-  </div>
-</body>
+  <body>
+    <div style="height: 1000px; background: lightblue">
+      <p>页面顶部内容</p>
+      <button onclick="scrollToFooter()">滚动到底部元素</button>
+    </div>
+
+    <div id="footer" style="height: 200px; background: lightcoral; margin-top: 500px">
+      <h2>这是底部元素</h2>
+      <p>滚动到这里了！</p>
+    </div>
+  </body>
 </html>
 
 <script>
   function scrollToFooter() {
-    const box = document.getElementById('box')
-    const footerElement = document.getElementById('footer');
+    const box = document.getElementById("box");
+    const footerElement = document.getElementById("footer");
     footerElement.scrollIntoView({
-      behavior: 'smooth', // 平滑滚动
-      block: 'start'      // 元素顶部与视口顶部对齐
+      behavior: "smooth", // 平滑滚动
+      block: "start" // 元素顶部与视口顶部对齐
     });
   }
 </script>

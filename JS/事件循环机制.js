@@ -176,7 +176,7 @@ const promise = new Promise((resolve, reject) => {
   }, 0);
   console.log(2);
 });
-promise.then((res) => {
+promise.then(res => {
   console.log(res);
 });
 console.log(4);
@@ -194,7 +194,6 @@ success
 
 promise.then 是输入其他宏任务中的微任务
 */
-
 
 /* 
 结果：
@@ -216,24 +215,24 @@ promise1函数先被调用了，然后执行里面new Promise的同步代码打�
 再执行promise2().catch()打印出error，执行完后将finally2加入微任务加入微任务列表(这是第四个微任务)
 本轮又全部执行完了，但是微任务列表还有两个新的微任务没有执行完，因此依次执行finally1和finally2
  */
-function promise1 () {
-  let p = new Promise((resolve) => {
-    console.log('promise1');
-    resolve('1')
-  })
+function promise1() {
+  let p = new Promise(resolve => {
+    console.log("promise1");
+    resolve("1");
+  });
   return p;
 }
-function promise2 () {
+function promise2() {
   return new Promise((resolve, reject) => {
-    reject('error')
-  })
+    reject("error");
+  });
 }
 promise1()
   .then(res => console.log(res))
   .catch(err => console.log(err))
-  .finally(() => console.log('finally1'))
+  .finally(() => console.log("finally1"));
 
 promise2()
   .then(res => console.log(res))
   .catch(err => console.log(err))
-  .finally(() => console.log('finally2'))
+  .finally(() => console.log("finally2"));

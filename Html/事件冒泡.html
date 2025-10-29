@@ -1,69 +1,92 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-</head>
-<body>
+  </head>
+  <body>
     <div id="fatherBox">
-        <div id="childBox"></div>
+      <div id="childBox"></div>
     </div>
-</body>
+  </body>
 </html>
 <style>
-    #fatherBox{
-        width: 400px;
-        height: 400px;
-        background-color: aqua;
-    }
-    #childBox{
-        width: 200px;
-        height: 200px;
-        background-color: aquamarine;
-    }
+  #fatherBox {
+    width: 400px;
+    height: 400px;
+    background-color: aqua;
+  }
+  #childBox {
+    width: 200px;
+    height: 200px;
+    background-color: aquamarine;
+  }
 </style>
 <script>
+  const fatherBox = document.getElementById("fatherBox");
+  const childBox = document.getElementById("childBox");
 
-const fatherBox = document.getElementById("fatherBox")
-const childBox = document.getElementById("childBox")
+  window.addEventListener(
+    "click",
+    function () {
+      console.log("捕获 window");
+    },
+    false
+  );
 
- window.addEventListener("click", function () {
-    console.log("捕获 window");
-}, false);
+  document.addEventListener(
+    "click",
+    function () {
+      console.log("捕获 document");
+    },
+    false
+  );
 
-document.addEventListener("click", function () {
-    console.log("捕获 document");
-}, false);
+  document.documentElement.addEventListener(
+    "click",
+    function () {
+      console.log("捕获 html");
+    },
+    false
+  );
 
-document.documentElement.addEventListener("click", function () {
-    console.log("捕获 html");
-}, false);
+  document.body.addEventListener(
+    "click",
+    function () {
+      console.log("捕获 body");
+    },
+    false
+  );
 
-document.body.addEventListener("click", function () {
-    console.log("捕获 body");
-}, false);
+  fatherBox.addEventListener(
+    "click",
+    function (event) {
+      console.log("=== Father Box 事件处理 ===");
+      console.log("event.target:", event.target); // 实际被点击的元素
+      console.log("event.currentTarget:", event.currentTarget); // 当前处理事件的元素
+      console.log("this:", this); // 与 currentTarget 相同
+      console.log("target === currentTarget:", event.target === event.currentTarget);
+      console.log("target.id:", event.target.id);
+      console.log("currentTarget.id:", event.currentTarget.id);
+      console.log("==========================");
+    },
+    false
+  );
 
-fatherBox.addEventListener("click", function (event) {
-    console.log("=== Father Box 事件处理 ===");
-    console.log("event.target:", event.target);           // 实际被点击的元素
-    console.log("event.currentTarget:", event.currentTarget); // 当前处理事件的元素
-    console.log("this:", this);                           // 与 currentTarget 相同
-    console.log("target === currentTarget:", event.target === event.currentTarget);
-    console.log("target.id:", event.target.id);
-    console.log("currentTarget.id:", event.currentTarget.id);
-    console.log("==========================");
-}, false);
-
-childBox.addEventListener("click", function (event) {
-    console.log("=== Child Box 事件处理 ===");
-    console.log("event.target:", event.target);           // 实际被点击的元素
-    console.log("event.currentTarget:", event.currentTarget); // 当前处理事件的元素
-    console.log("this:", this);                           // 与 currentTarget 相同
-    console.log("target === currentTarget:", event.target === event.currentTarget);
-    console.log("target.id:", event.target.id);
-    console.log("currentTarget.id:", event.currentTarget.id);
-    console.log("==========================");
-}, false);
+  childBox.addEventListener(
+    "click",
+    function (event) {
+      console.log("=== Child Box 事件处理 ===");
+      console.log("event.target:", event.target); // 实际被点击的元素
+      console.log("event.currentTarget:", event.currentTarget); // 当前处理事件的元素
+      console.log("this:", this); // 与 currentTarget 相同
+      console.log("target === currentTarget:", event.target === event.currentTarget);
+      console.log("target.id:", event.target.id);
+      console.log("currentTarget.id:", event.currentTarget.id);
+      console.log("==========================");
+    },
+    false
+  );
 </script>

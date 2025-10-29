@@ -30,37 +30,37 @@
 ]
 */
 const flatArray = [
-    { id: 1, name: 'A', parentId: null },
-    { id: 2, name: 'B', parentId: 1 },
-    { id: 3, name: 'C', parentId: 1 },
-    { id: 4, name: 'D', parentId: 2 },
-    { id: 5, name: 'E', parentId: null },
-    { id: 6, name: 'F', parentId: 3 }
+  { id: 1, name: "A", parentId: null },
+  { id: 2, name: "B", parentId: 1 },
+  { id: 3, name: "C", parentId: 1 },
+  { id: 4, name: "D", parentId: 2 },
+  { id: 5, name: "E", parentId: null },
+  { id: 6, name: "F", parentId: 3 }
 ];
 
 function arrayToTree(list) {
-    const nodeMap = new Map();
-    const roots = [];
-    for (const items of list) {
-        const node = {...items, children: []}
-        nodeMap.set(items.id, node)
+  const nodeMap = new Map();
+  const roots = [];
+  for (const items of list) {
+    const node = { ...items, children: [] };
+    nodeMap.set(items.id, node);
+  }
+  for (let node of nodeMap.values()) {
+    const parentId = node.parentId;
+    if (parentId) {
+      // 找到父节点
+      const parent = nodeMap.get(parentId);
+      if (parent) {
+        parent.children.push(node);
+      } else {
+        roots.push(node);
+      }
+    } else {
+      // 可以作为根节点
+      roots.push(node);
     }
-    for (let node of nodeMap.values()) {
-        const parentId = node.parentId
-        if (parentId) {
-            // 找到父节点
-            const parent = nodeMap.get(parentId)
-            if (parent) {
-                parent.children.push(node)
-            } else {
-                roots.push(node)
-            }
-        } else {
-            // 可以作为根节点
-            roots.push(node)
-        }
-    }
-    console.log(JSON.stringify(roots));
-    return roots
+  }
+  console.log(JSON.stringify(roots));
+  return roots;
 }
 const tree = arrayToTree(flatArray);

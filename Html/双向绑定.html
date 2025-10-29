@@ -1,112 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  <div id="app">
-    <input type="text" v-model="message">
-    <p>{{message}}</p>
-  </div>
-  <script>
-    class Vue{
-      constructor(options) {
-        this.data = options.data
-        this.el = document.querySelector(options.el)
-        this.bindings = {}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="app">
+      <input type="text" v-model="message" />
+      <p>{{message}}</p>
+    </div>
+    <script>
+      class Vue {
+        constructor(options) {
+          this.data = options.data;
+          this.el = document.querySelector(options.el);
+          this.bindings = {};
 
-        // 数据响应式
-        this.observe(this.data);
-        // 编译模板
-        this.compile(this.el);
-      }
-      observe(data) {
-        const vm = this
-        Object.keys(data).forEach(key => {
-          let value = data[key]
-          vm.bindings[key] = vm.bindings[key] || []
-          Object.defineProperty(data, key, {
-            get() {
-              if (Dep.target) {
-                vm.bindings[key].push(Dep.target)
-              }
-              return value
-            },
-            set(newValue) {
-              if (newValue === value) {
-                return
-              }
-              value = newValue
-              vm.bindings[key].forEach(binding => binding.update())
-            }
-          })
-        })
-      }
-      compile(el) {
-        const nodes = el.childNodes;
-        nodes.forEach(node => {
-          if (node.nodeType === 1) {
-            const attr = node.getAttribute("v-model")
-            if (attr) {
-              this.bindings[attr].push({
-                node,
-                key: attr,
-                update: () => {
-                  node.value = this.data[attr]
+          // 数据响应式
+          this.observe(this.data);
+          // 编译模板
+          this.compile(this.el);
+        }
+        observe(data) {
+          const vm = this;
+          Object.keys(data).forEach(key => {
+            let value = data[key];
+            vm.bindings[key] = vm.bindings[key] || [];
+            Object.defineProperty(data, key, {
+              get() {
+                if (Dep.target) {
+                  vm.bindings[key].push(Dep.target);
                 }
-              })
-              node.addEventListener("input", e => {
-                this.data[attr] = e.target.value
-              })
-            }
-            if (node.childNodes && node.childNodes.length) {
-              this.compile(node);
-            }
-          } else if (node.nodeType === 3) {
-            const text = node.textContent
-            const regExp = /\{\{\s*(\w+)\s*\}\}/g
-            
-            if (regExp.test(text)) {
-              // 重置正则表达式的lastIndex
-              regExp.lastIndex = 0;
-              const originalText = text;
-              const vm = this;
-              
-              let match;
-              while ((match = regExp.exec(text)) !== null) {
-                const key = match[1];
-                vm.bindings[key].push({
+                return value;
+              },
+              set(newValue) {
+                if (newValue === value) {
+                  return;
+                }
+                value = newValue;
+                vm.bindings[key].forEach(binding => binding.update());
+              }
+            });
+          });
+        }
+        compile(el) {
+          const nodes = el.childNodes;
+          nodes.forEach(node => {
+            if (node.nodeType === 1) {
+              const attr = node.getAttribute("v-model");
+              if (attr) {
+                this.bindings[attr].push({
                   node,
-                  key,
-                  update: function() {
-                    // 替换所有匹配的插值表达式
-                    this.node.textContent = originalText.replace(/\{\{\s*(\w+)\s*\}\}/g, (match, p1) => {
-                      return vm.data[p1] || '';
-                    });
+                  key: attr,
+                  update: () => {
+                    node.value = this.data[attr];
                   }
                 });
+                node.addEventListener("input", e => {
+                  this.data[attr] = e.target.value;
+                });
+              }
+              if (node.childNodes && node.childNodes.length) {
+                this.compile(node);
+              }
+            } else if (node.nodeType === 3) {
+              const text = node.textContent;
+              const regExp = /\{\{\s*(\w+)\s*\}\}/g;
+
+              if (regExp.test(text)) {
+                // 重置正则表达式的lastIndex
+                regExp.lastIndex = 0;
+                const originalText = text;
+                const vm = this;
+
+                let match;
+                while ((match = regExp.exec(text)) !== null) {
+                  const key = match[1];
+                  vm.bindings[key].push({
+                    node,
+                    key,
+                    update: function () {
+                      // 替换所有匹配的插值表达式
+                      this.node.textContent = originalText.replace(
+                        /\{\{\s*(\w+)\s*\}\}/g,
+                        (match, p1) => {
+                          return vm.data[p1] || "";
+                        }
+                      );
+                    }
+                  });
+                }
               }
             }
+          });
+          for (let key in this.data) {
+            this.bindings[key].forEach(binding => binding.update());
           }
-        })
-        for (let key in this.data) {
-          this.bindings[key].forEach(binding => binding.update())
         }
       }
-    }
-    class Dep {
-      static target = null
-    }
-
-    // 添加测试代码，便于调试
-    window.vue = new Vue({
-      el: '#app',
-      data: {
-        message: "hello"
+      class Dep {
+        static target = null;
       }
-    })
-  </script>
-</body>
+
+      // 添加测试代码，便于调试
+      window.vue = new Vue({
+        el: "#app",
+        data: {
+          message: "hello"
+        }
+      });
+    </script>
+  </body>
 </html>
