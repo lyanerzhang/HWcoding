@@ -32,6 +32,15 @@
     <p>
       这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本这是一些文本
     </p>
+    <!-- 模态框示例 -->
+    <button id="open-modal">打开模态框</button>
+    <div id="modal-overlay" class="modal-overlay">
+      <div id="modal-content" class="modal-content">
+        <h2>模态框示例</h2>
+        <p>点击灰色模态层可以关闭模态框，点击内部内容不会关闭</p>
+        <button id="close-modal">关闭</button>
+      </div>
+    </div>
   </body>
 </html>
 <style>
@@ -56,6 +65,33 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #333;
+  }
+  /* 模态框样式 */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* 半透明黑色背景 */
+    display: none; /* 默认隐藏 */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* 确保在最上层 */
+  }
+
+  .modal-overlay.active {
+    display: flex; /* 显示模态框 */
+  }
+
+  .modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: relative;
   }
 </style>
 <script>
@@ -88,12 +124,14 @@
     // 获取拖拽的元素
     selected = this;
     x_elem = x_pos = e.clientX - parseInt(selected.style.left, 10);
-    console.log("x_elem", selected.style.left);
+    console.log("x_elem", e.clientX, selected.style.left);
     y_elem = y_pos = e.clientY - parseInt(selected.style.top, 10);
 
     // 绑定mousemove和mouseup事件到整个文档，以便在整个页面上拖动
-    document.documentElement.addEventListener("mousemove", dragMouseMove, false);
-    document.documentElement.addEventListener("mouseup", closeDragElement, false);
+    // document.documentElement.addEventListener("mousemove", dragMouseMove, false);
+    // document.documentElement.addEventListener("mouseup", closeDragElement, false);
+    document.getElementById("box").addEventListener("mousemove", dragMouseMove, false);
+    document.getElementById("box").addEventListener("mouseup", closeDragElement, false);
   }
 
   function dragMouseMove(e) {
@@ -117,4 +155,31 @@
     document.documentElement.removeEventListener("mouseup", closeDragElement, false);
     selected = null;
   }
+  // 模态框相关逻辑
+  const openModalBtn = document.getElementById('open-modal');
+  const modalOverlay = document.getElementById('modal-overlay');
+  const closeModalBtn = document.getElementById('close-modal');
+  const modalContent = document.getElementById('modal-content');
+  // 打开模态框
+  openModalBtn.addEventListener('click', () => {
+    modalOverlay.classList.add('active');
+  });
+  // 关闭模态框的通用函数
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+  }
+  // 点击关闭按钮关闭模态框
+  closeModalBtn.addEventListener('click', closeModal);
+  // 点击模态层关闭模态框
+  modalOverlay.addEventListener('click', (e) => {
+    console.log('currentTarget:', e.currentTarget)
+    // 检查点击的目标是否是模态层本身
+    if (e.target === modalOverlay) {
+      closeModal();
+    }
+  });
+  // 可选：在模态框内容上阻止事件冒泡，确保点击内部不会触发模态层的点击事件
+  // modalContent.addEventListener('click', (e) => {
+  //   e.stopPropagation();
+  // });
 </script>
