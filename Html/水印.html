@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watermark Example</title>
+<style>
+  .watermarked {
+    position: relative;
+  }
+  .watermarked::before {
+    content: "Watermark";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 3rem;
+    color: rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+    z-index: 1000;
+  }
+</style>
+</head>
+<body>
+<div class="watermarked">
+  <!-- Your content here -->
+  <p>Some content with a watermark.</p>
+</div>
+</body>
+</html>
