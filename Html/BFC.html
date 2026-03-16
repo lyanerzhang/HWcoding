@@ -21,6 +21,20 @@
             <div class="child2">child2</div>
         <!-- </div> -->
     </div>
+    <div>
+        <!-- 父子元素的外边距发生重叠 -->
+        <!-- 解决办法：1、给父元素添加 overflow: hidden; 2、给父元素添加 border: 1px solid red; -->
+        <div id="parent">
+            <div id="child">child</div>
+        </div>
+    </div>
+    <div>
+        <!-- 父子元素的浮动元素，父元素不包围子元素, 父元素的高度塌陷 -->
+        <!-- 解决办法：给父元素添加 overflow: hidden; -->
+        <div id="parent2">
+            <div id="child2">child2</div>
+          </div>
+    </div>
   </body>
   <style>
     * {
@@ -49,6 +63,30 @@
     .child2 {
         margin-top: 20px;
         background-color: green;
+    }
+    #parent {
+        width: 300px;
+        height: 300px;
+        background-color: aquamarine;
+        margin-top: 10px;
+        /* overflow: hidden; */
+        border: 1px solid red;
+    }
+    #child {
+        width: 100px;
+        height: 100px;
+        background-color: yellow;
+        margin-top: 40px;
+    }
+    #parent2{
+        border: 4px solid red;
+        overflow: hidden;
+    }
+    #child2{
+        float: left;
+        width: 200px;
+        height: 200px;
+        background-color: blue;
     }
   </style>
 </html>
