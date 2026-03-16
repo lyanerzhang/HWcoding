@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  </head>
+  <body>
+    <div>
+        <div class="left">浮动元素，无固定宽度</div>
+        <div class="right">自适应</div>
+    </div>
+    <div>
+        <!-- 块级元素的上外边距与下外边距会发生重叠，取较大的 那个边距 -->
+        <!-- 解决办法：触发BFC，使子元素处于不同的BFC中互不影响，给父元素添加 overflow: hidden; -->
+        <!-- <div class="parent"> -->
+            <div class="child1">child1</div>
+        <!-- </div> -->
+        <!-- <div class="parent"> -->
+            <div class="child2">child2</div>
+        <!-- </div> -->
+    </div>
+  </body>
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+    }
+    .left {
+        float: left;
+        height: 200px;
+        margin-right: 10px;
+        background-color: red;
+    }
+    .right {
+        overflow: hidden;
+        height: 200px;
+        background-color: yellow;
+        background-color: aqua;
+    }
+    .parent {
+        overflow: hidden;
+    }
+    .child1 {
+        margin-bottom: 10px;
+        background-color: blue;
+    }
+    .child2 {
+        margin-top: 20px;
+        background-color: green;
+    }
+  </style>
+</html>
