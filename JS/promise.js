@@ -35,17 +35,25 @@ class MyPromise {
 
   // 状态更改后调用
   resolve = value => {
-    // console.log("value", value)
-    if (this.status === PENDING) {
-      this.status = FULFILED;
-      this.value = value;
+    resolvePromise(
+      this,
+      value,
+      resolvedValue => {
+        if (this.status !== PENDING) {
+          return;
+        }
 
-      // this.onFulfilledCallback && this.onFulfilledCallback(value)
-      // 将存储的then中的回调依次执行
-      while (this.onFulfilledCallbacks.length) {
-        this.onFulfilledCallbacks.shift()(value);
-      }
-    }
+        this.status = FULFILED;
+        this.value = resolvedValue;
+
+        // this.onFulfilledCallback && this.onFulfilledCallback(value)
+        // 将存储的then中的回调依次执行
+        while (this.onFulfilledCallbacks.length) {
+          this.onFulfilledCallbacks.shift()(resolvedValue);
+        }
+      },
+      this.reject
+    );
   };
   reject = reason => {
     if (this.status === PENDING) {
@@ -61,7 +69,7 @@ class MyPromise {
   then(onFulfilled, onRejected) {
     // 处理参数可传可不传
     onFulfilled = typeof onFulfilled === "function" ? onFulfilled : value => value;
-    onRejected = typeof onRejected === "function" ? onRejected : reason => reason;
+    onRejected = typeof onRejected === "function" ? onRejected : reason => { throw reason };
     // then的链式调用，创建MyPromise并返回
     const promise2 = new MyPromise((resolve, reject) => {
       // console.log("xxx", this.value, this.status)

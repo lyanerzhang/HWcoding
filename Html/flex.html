@@ -28,6 +28,10 @@
     </div>
     <div class="contentBox">contentBox</div>
     <div class="borderBox">borderBox</div>
+    <div class="parent">
+      <div class="child1">child1</div>
+      <div class="child2">child2</div>
+    </div>
   </body>
   <style>
     #box {
@@ -98,6 +102,19 @@
       margin: 10px;
       box-sizing: border-box;
       background-color: cadetblue;
+    }
+    .parent {
+      border: 1px solid red;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .child1 {
+      width: 500px;
+      background-color: aqua;
+    }
+    .child2 {
+      flex-grow: 1;
+      background-color: antiquewhite;
     }
   </style>
 </html>

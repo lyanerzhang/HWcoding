@@ -104,4 +104,4 @@ function treeToArray(tree) {
   dfs(tree);
   return array;
 }
-// console.log(JSON.stringify(treeToArray(tree)))
+console.log(JSON.stringify(treeToArray(tree)))

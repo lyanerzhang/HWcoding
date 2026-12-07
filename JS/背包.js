@@ -1,11 +1,11 @@
-function knapsack(N, V, v, w) {
-  const dp = new Array(V + 1).fill(0);
-  for (let i = 0; i < N; i++) {
-    for (let j = V; j >= v[i]; j--) {
-      dp[j] = Math.max(dp[j], dp[j - v[i]] + w[i]);
+function knapsack(W, N, w, v) {
+  const dp = new Array(N+1).fill(0).map(() => new Array(W+1).fill(0))
+  for (let i = 1; i <= N; i++) {
+    for (let j = 1; j <= W; j++) {
+      dp[i][j] = Math.max(dp[i-1][j], dp[i-1][W-w[i-1]] + v[i-1])
+      console.log("i", i, "j", j, "dp[i][j]", dp[i][j])
     }
   }
-  return dp[V];
+  return dp[N][W];
 }
-console.log(knapsack(3, 4, [4, 2, 3], [4, 2, 3]));
-console.log(knapsack(3, 5, [4, 2, 3], [4, 2, 3]));
+console.log(knapsack(4, 3, [2,1,3], [4,2,3]));

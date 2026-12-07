@@ -31,6 +31,27 @@
       <div class="right">右侧</div>
       <div class="middle">中间</div>
     </div>
+    <div className="container">
+      <div>
+        <input type="checkbox" id="backend" />
+        <label htmlFor="backend">后端开发</label>
+      </div>
+    
+      <div>
+        <input type="checkbox" id="backend" />
+        <label htmlFor="backend">后端开发</label>
+      </div>
+    
+      <div>
+        <input type="checkbox" id="frontend" />
+        <label htmlFor="checkbox">前端开发</label>
+      </div>
+    
+      <div>
+        <input type="checkbox" id="frontend" />
+        <label htmlFor="checkbox">前端开发</label>
+      </div>
+    </div>
   </body>
   <script type="text/javascript">
     let canvas = document.getElementById("canvas");
@@ -49,6 +70,36 @@
     }, 16);
   </script>
   <style>
+    input[type="checkbox"] {
+      margin: 0;
+    }
+
+    #frontend {
+      opacity: 0;
+    }
+
+    #frontend+label {
+      margin-left: -12px;
+      pointer-events: none;
+    }
+
+    #frontend+label::before {
+      content: '\a0';
+      display: inline-block;
+      vertical-align: 0.1em;
+      width: 0.8em;
+      height: 0.8em;
+      border-radius: 0.2em;
+      background-color: silver;
+      text-indent: 0.15em;
+      line-height: 0.65;
+      cursor: pointer;
+    }
+
+    #frontend:checked+label::before {
+      content: '\2713';
+      background-color: yellowgreen;
+    }
     .box {
       overflow: hidden;
     }
