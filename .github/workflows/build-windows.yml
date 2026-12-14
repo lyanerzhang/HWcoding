@@ -1,0 +1,44 @@
+name: Build Windows Installer
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'ElectronForge/**'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: ElectronForge
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ElectronForge/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Windows artifacts
+        run: npx electron-forge make --arch=x64
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          if-no-files-found: error
+          path: |
+            ElectronForge/out/make/squirrel.windows/x64/*.exe
+            ElectronForge/out/make/squirrel.windows/x64/*.nupkg
+            ElectronForge/out/make/squirrel.windows/x64/RELEASES
